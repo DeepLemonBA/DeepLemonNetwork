@@ -1,8 +1,9 @@
-﻿const MainPage = () => {
+﻿import './MainPage.scss'
+const MainPage = () => {
   return (
-    <h1>
-      这是MainPage页面
-    </h1>
+    <div className = 'MainPage-Part1'>
+      
+    </div>
   )
 } 
 export default MainPage

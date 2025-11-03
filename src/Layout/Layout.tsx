@@ -1,6 +1,7 @@
 ﻿import { Outlet, useNavigate, useLocation } from "react-router-dom"
 import '@/Layout/Layout.scss'
 import { useEffect, useRef, useState } from "react";
+import MenuIcon from '@mui/icons-material/Menu';
 const menuItems: MenuItem[] = [
   {
     name:'首页',
@@ -27,6 +28,11 @@ type MenuItem = {
 }
 const Layout = () => {
   const location = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    console.log();
+  },[])
   function handleMenuClick(item:MenuItem, index:number){
     setCurrentLocationIndex(index);
     if(location.pathname === item.path){
@@ -40,14 +46,21 @@ const Layout = () => {
     console.log(targetElement.offsetLeft);
     buttonBackground.current!.style.left = targetElement.offsetLeft + 'px';
   }
+  function handleLayoutMainbodyClick(element:HTMLElement){
+    if(element.classList.contains('layout-mainbody') && mobileMenuWarpper.current!.classList.contains('active')){
+      mobileMenuWarpper.current!.classList.remove('active');
+    }
+  }
 
+  const mobileMenuWarpper = useRef<HTMLMenuElement>(null);
+  const mobileMenu = useRef<HTMLUListElement>(null);
   const menuButtons = useRef<(HTMLButtonElement | null)[]>([]);
   const buttonBackground = useRef<HTMLDivElement>(null);
-  const [ currentLocationIndex, setCurrentLocationIndex ] = useState<number>(0);
-
+  const layoutMainbody = useRef<HTMLDivElement>(null);
   
-  const navigate = useNavigate();
-
+  const [ currentLocationIndex, setCurrentLocationIndex ] = useState<number>(0);
+  
+  
   return (
     <>
       <header>
@@ -55,12 +68,15 @@ const Layout = () => {
           <span className = "LOGO">
             深柠网络
           </span>
-          <menu>
+
+          {/*电脑端*/}
+          <menu className="PC-menu">
             <div className="button-background" ref = {buttonBackground}></div>
             {
               menuItems.map((item, index)=>{
                 return(
                   <button
+                    key = {`menu-item-${index}`}
                     onMouseOut={() => handleButtonBackgroundMove(menuButtons.current[currentLocationIndex]!)}
                     onMouseOver={() => handleButtonBackgroundMove(menuButtons.current[index]!)}
                     onClick = {() => handleMenuClick(item, index)}
@@ -72,9 +88,29 @@ const Layout = () => {
               })
             }
           </menu>
+
+          {/*移动端*/}
+
+          <menu className = 'mobile-menu-warpper active' ref={mobileMenuWarpper}>
+            <span className="menu-icon-warpper"><MenuIcon className="menu-icon" onClick={()=>{mobileMenuWarpper.current!.classList.toggle('active')}}/></span>
+            <ul className="mobile-menu" ref={mobileMenu}>
+              {
+                menuItems.map((item, index)=>{
+                return(
+                  <li
+                    key= {`mobile-menu-item-${index}`}
+                    onClick = {() => handleMenuClick(item, index)}
+                  >{item.name}</li>
+                )
+              })
+              }
+            </ul>
+          </menu>
         </div>
       </header>
-      <Outlet/>
+      <div className="layout-mainbody" ref={layoutMainbody} onClick={(e) => handleLayoutMainbodyClick(e.target as HTMLElement)}>
+        <Outlet/>
+      </div>
     </>
   )
 } 
