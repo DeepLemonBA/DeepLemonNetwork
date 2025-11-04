@@ -53,7 +53,12 @@ const MainPage = () => {
   const mainPagePart2 = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
   const facesetsForMoreButton = useRef<HTMLButtonElement>(null);
-
+  const tripImageLIFirstInArray2 = useRef<HTMLLIElement>(null);
+  const tripImagesContainer = useRef<HTMLUListElement>(null);
+  const generateWordTimer = useRef<number>(null);
+  const tripImageShowTimer = useRef<number>(null);
+  const currentPosOfTripImageContainer = useRef<number>(0);
+  //初始化
   useEffect(() => {
     //指派事件
     function windowResizeScrollAnimation(){
@@ -74,9 +79,8 @@ const MainPage = () => {
         150,
       );
     }
-    
+
     LayoutInfo.LayoutMainBodyRef.current!.addEventListener('scroll',LayoutScrollAnimation);
-    
     window.addEventListener('resize',windowResizeScrollAnimation);
       
     
@@ -88,18 +92,24 @@ const MainPage = () => {
       }
       if(currentWordIndex.current < mainContentWords.current.length - 1){
         currentWordIndex.current ++;
-        setTimeout(generateWord,120);
+        generateWordTimer.current = setTimeout(generateWord,120);
       }
       setMainContent(newContent);
     }
-    setTimeout(generateWord, 120);
+    generateWordTimer.current = setTimeout(generateWord, 120);
+
+    //实现MainPagePart3轮播图效果
+    tripImagesShowImplement(2,16);
     return () => {
       LayoutInfo.LayoutMainBodyRef.current?.removeEventListener('scroll',LayoutScrollAnimation);
       window.removeEventListener('resize',windowResizeScrollAnimation);
+      clearTimeout(generateWordTimer.current!);
+      clearTimeout(tripImageShowTimer.current!);
     }
+    
   },[])
 
-  //实现MainPage2动画效果--开始
+  //实现MainPagePart2动画效果--开始
 
   //得到当前的滚动比例
   function scrollAnimationGetResultRatioByLiner(
@@ -145,6 +155,33 @@ const MainPage = () => {
   }
   //实现MainPage2动画效果--结束
 
+
+  //实现MainPage3轮播图--开始
+  function tripImagesShowImplement(speed: number, interval: number){
+    async function tripImagesShow(){ 
+      if(tripImageLIFirstInArray2.current!.getBoundingClientRect().x < 0){
+        console.log("w");
+        currentPosOfTripImageContainer.current = tripImageLIFirstInArray2.current!.getBoundingClientRect().x - speed
+        tripImagesContainer.current!.style.left = currentPosOfTripImageContainer.current + 'px';
+        tripImageShowTimer.current = setTimeout(tripImagesShow ,interval);
+      }else{
+        currentPosOfTripImageContainer.current -= speed;
+        tripImagesContainer.current!.style.left = currentPosOfTripImageContainer.current + 'px';
+        tripImageShowTimer.current = setTimeout(tripImagesShow ,interval);
+      }
+    }
+    tripImageShowTimer.current = setTimeout(tripImagesShow, interval);
+  }
+
+  //实现鼠标悬浮时轮播动画停止
+  function handleTripImgMouseOver(){
+    clearTimeout(tripImageShowTimer.current!);
+  }
+  function handleTripImgMouseOut(){
+    tripImagesShowImplement(2,16);
+  }
+  //实现MainPage3轮播图--结束
+
   function handleClickFacesetsForMoreButton(){
     console.log(LayoutInfo.LayoutMainBodyRef.current!.scrollTop);
   }
@@ -187,11 +224,23 @@ const MainPage = () => {
       <div className = 'MainPage-Part3'>
         <div className='MainPage-Part3-Cover'>
           <div className='images-warpper'>            
-            <ul className='images-container'>
-              {imagesArr3.current.map((item,)=>{
-                return <li><img src={item}></img></li>
+            <ul className='images-container' ref = {tripImagesContainer}>
+              {imagesArr3.current.map((item)=>{
+                return <li><img src={item} onMouseOver={handleTripImgMouseOver} onMouseOut={handleTripImgMouseOut}></img></li>
+              })}
+              {imagesArr3.current.map((item,index)=>{
+                if(index === 0){
+                  return <li ref={tripImageLIFirstInArray2}><img src={item} onMouseOver={handleTripImgMouseOver} onMouseOut={handleTripImgMouseOut}></img></li>
+                }else{
+                  return <li><img src={item} onMouseOver={handleTripImgMouseOver} onMouseOut={handleTripImgMouseOut}></img></li>
+                }
               })}
             </ul>
+          </div>
+          <div className='content'>
+              尝试走遍世界<br/>
+              广州、上海、西安、东京<br/>
+              ......
           </div>
         </div>
       </div>
