@@ -71,7 +71,9 @@ $secondary-color: #000000;
   }
 }
 .MainPage-Part2{
-  height: 500vh;
+
+  height: calc((100vh - 55px) * 3);
+
   position: relative;
   .MainPage-Part2-MainBody{
     display: flex;
@@ -97,8 +99,8 @@ $secondary-color: #000000;
             box-shadow: 0px 5px 5px 2px rgba($color: #000000, $alpha: 0.4);
             border-radius: 20px;
             display: block;
-            width: 150px;
-            height: 150px;
+            width: 0px;
+            height: 0px;
           }
         }
   
@@ -147,6 +149,7 @@ $secondary-color: #000000;
       line-height: 5.5rem;
       font-weight: bold;
       text-align: center;
+      transform: scale(0);
     }
     .facesets-for-more-button{
       background-color: $primary-color;
@@ -157,7 +160,8 @@ $secondary-color: #000000;
       font-size: 2.5rem;
       margin: 12vh;
       cursor: pointer;
-      transition: all 0.3s ease;
+      transition: background-color 0.3s ease;
+      transform: scale(0.2);
     }
     .facesets-for-more-button:hover{
       background-color: $primary-color-hover;
@@ -174,5 +178,44 @@ $secondary-color: #000000;
         text-align: center;
       }
     }
+  }
+}
+.MainPage-Part3{
+  background-image: url('../assets/MainPage/img2.png');
+  background-size: cover;
+  height: calc(100vh - 55px);
+  .MainPage-Part3-Cover{
+    background-color: rgba($color: #000000, $alpha: 0.8);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    overflow: hidden;
+    .images-warpper{
+      margin-top: 15vh;
+      height: 25vh;
+      position: relative;
+      .images-container{
+        position: absolute;
+        
+        height: auto;
+        display: flex;
+        gap: 30px;
+        list-style: none;
+        height: 100%;
+        li{
+          img{
+            border-radius: 20px;
+            height: 100%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+          }
+          img:hover{
+            transform: translateY(-5px);
+            box-shadow: 0px 0px 10px 10px rgba($color: #FFFFFF, $alpha: 0.3);
+          }
+        }
+      }
+    }
+
   }
 }

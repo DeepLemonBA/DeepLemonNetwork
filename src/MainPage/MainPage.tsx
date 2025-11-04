@@ -18,6 +18,14 @@ import ChinoFaceExpression12 from '@/assets/MainPage/facesets/Chino2_00386_.png'
 import ChinoFaceExpression13 from '@/assets/MainPage/facesets/Chino2_00387_.png'
 import ChinoFaceExpression14 from '@/assets/MainPage/facesets/Chino2_00388_.png'
 
+import tripImg1 from '@/assets/MainPage/tripimgsets/img1.png'
+import tripImg2 from '@/assets/MainPage/tripimgsets/img2.png'
+import tripImg3 from '@/assets/MainPage/tripimgsets/img3.png'
+import tripImg4 from '@/assets/MainPage/tripimgsets/img4.png'
+import tripImg5 from '@/assets/MainPage/tripimgsets/img5.png'
+import tripImg6 from '@/assets/MainPage/tripimgsets/img6.png'
+import tripImg7 from '@/assets/MainPage/tripimgsets/img7.png'
+import tripImg8 from '@/assets/MainPage/tripimgsets/img8.png'
 
 const MainPage = () => {
   const mainContentWords = useRef<Array<string>>(Array.from(`深柠的个人站\n技术心得\n日常生活\n......`));
@@ -25,41 +33,53 @@ const MainPage = () => {
   const [ mainContent, setMainContent ] = useState<string>(''); 
   const currentWordIndex = useRef<number>(0);
 
-  const imagesArr1 = useRef(
-    [
+  const imagesArr1 = useRef([
       ChinoFaceExpression1,ChinoFaceExpression2,ChinoFaceExpression3,ChinoFaceExpression4,
       ChinoFaceExpression5,ChinoFaceExpression6,ChinoFaceExpression7,
     ]);
-  const imagesArr2 = useRef(
-    [
+  const imagesArr2 = useRef([
       ChinoFaceExpression8,ChinoFaceExpression9,ChinoFaceExpression10,ChinoFaceExpression11,
       ChinoFaceExpression12,ChinoFaceExpression13,ChinoFaceExpression14,
     ]
   );
+  const imagesArr3 = useRef([
+    tripImg1,tripImg2,tripImg3,tripImg4,
+    tripImg5,tripImg6,tripImg7,tripImg8
+  ])
 
   const imgListElementsArr = useRef<Array<HTMLImageElement>>([]);
   const LayoutInfo: LayoutInfoType = useOutletContext();
-  const MainPagePart1 = useRef<HTMLDivElement>(null);
-  const MainPagePart2 = useRef<HTMLDivElement>(null);
-  const [ windowHeightWithoutMenuBar, setWindowHeightWithoutMenuBar ]  = useState<number>(0);
+  const mainPagePart1 = useRef<HTMLDivElement>(null);
+  const mainPagePart2 = useRef<HTMLDivElement>(null);
+  const content = useRef<HTMLDivElement>(null);
+  const facesetsForMoreButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    //获得windowHeightWithoutMenuBar,并注册事件
-    if(MainPagePart1.current?.offsetHeight){
+    //指派事件
+    function windowResizeScrollAnimation(){
 
-      console.log(MainPagePart1.current?.offsetHeight);
-      setWindowHeightWithoutMenuBar(MainPagePart1.current?.offsetHeight);
-
-      window.addEventListener('resize', () => {
-        if(MainPagePart1.current?.offsetHeight){
-          console.log(MainPagePart1.current?.offsetHeight);
-          setWindowHeightWithoutMenuBar(MainPagePart1.current?.offsetHeight);
-          //在此处出发动画重置
-        }
-      });
-
+      //在此处触发动画重置
+      scrollAnimationImplement(
+        mainPagePart1.current!.offsetHeight,
+        3,
+        LayoutInfo.LayoutMainBodyRef.current!.scrollTop,
+        150,
+      );
     }
-
+    function LayoutScrollAnimation(){
+      scrollAnimationImplement(
+        mainPagePart1.current!.offsetHeight,
+        3,
+        LayoutInfo.LayoutMainBodyRef.current!.scrollTop,
+        150,
+      );
+    }
+    
+    LayoutInfo.LayoutMainBodyRef.current!.addEventListener('scroll',LayoutScrollAnimation);
+    
+    window.addEventListener('resize',windowResizeScrollAnimation);
+      
+    
     //实现首页第一部分文字动效
     function generateWord(){
       let newContent = '';
@@ -73,27 +93,73 @@ const MainPage = () => {
       setMainContent(newContent);
     }
     setTimeout(generateWord, 120);
+    return () => {
+      LayoutInfo.LayoutMainBodyRef.current?.removeEventListener('scroll',LayoutScrollAnimation);
+      window.removeEventListener('resize',windowResizeScrollAnimation);
+    }
   },[])
 
-  //实现动画效果的一系列函数
-  
+  //实现MainPage2动画效果--开始
+
+  //得到当前的滚动比例
+  function scrollAnimationGetResultRatioByLiner(
+    startPointRatio:number,
+    endPointRatio:number,
+    currentPointRatio:number,
+  ){
+    if(currentPointRatio < startPointRatio) return 0;
+    else if(currentPointRatio === startPointRatio){
+      return 0;
+    }
+    else if(currentPointRatio > endPointRatio) return 1;
+    return 1 - (endPointRatio - currentPointRatio) / (endPointRatio - startPointRatio)
+  }
+  //动画效果的具体实现
+  function scrollAnimationImplement(
+    windowHeightWithoutMenuBar: number,
+    mainPagePart2HeightRatio: number,
+    currentScrollTop: number,
+    imgWidth: number,
+  ){
+    if(currentScrollTop - windowHeightWithoutMenuBar < 0 ){
+      return;
+    }
+    const currentRatio = (currentScrollTop - windowHeightWithoutMenuBar) / (mainPagePart2HeightRatio * windowHeightWithoutMenuBar) * (mainPagePart2HeightRatio / (mainPagePart2HeightRatio - 1));
+
+    const imageNumberInOneLine = 7; //一行有多少图片
+    const middleImageIndex = Math.floor(imageNumberInOneLine / 2);
+    for(let i = 0; i <= middleImageIndex; i++){
+      imgListElementsArr.current[middleImageIndex + i].style.width = (imgWidth * scrollAnimationGetResultRatioByLiner(0.2 * i, 0.3 + 0.2 * i, currentRatio)) + 'px';
+      imgListElementsArr.current[middleImageIndex + i].style.height = (imgWidth * scrollAnimationGetResultRatioByLiner(0.2 * i, 0.3 + 0.2 * i, currentRatio)) + 'px';
+      imgListElementsArr.current[middleImageIndex + i + imageNumberInOneLine].style.width = (imgWidth * scrollAnimationGetResultRatioByLiner(0.2 * i, 0.3 + 0.2 * i, currentRatio)) + 'px';
+      imgListElementsArr.current[middleImageIndex + i + imageNumberInOneLine].style.height = (imgWidth * scrollAnimationGetResultRatioByLiner(0.2 * i, 0.3 + 0.2 * i, currentRatio)) + 'px';
+      if(i !== 0){
+        imgListElementsArr.current[middleImageIndex - i].style.width = (imgWidth * scrollAnimationGetResultRatioByLiner(0.2 * i, 0.3 + 0.2 * i, currentRatio)) + 'px';
+        imgListElementsArr.current[middleImageIndex - i].style.height = (imgWidth * scrollAnimationGetResultRatioByLiner(0.2 * i, 0.3 + 0.2 * i, currentRatio)) + 'px';
+        imgListElementsArr.current[middleImageIndex - i + imageNumberInOneLine].style.width = (imgWidth * scrollAnimationGetResultRatioByLiner(0.2 * i, 0.3 + 0.2 * i, currentRatio)) + 'px';
+        imgListElementsArr.current[middleImageIndex - i + imageNumberInOneLine].style.height = (imgWidth * scrollAnimationGetResultRatioByLiner(0.2 * i, 0.3 + 0.2 * i, currentRatio)) + 'px';
+      }
+    }
+    content.current!.style.transform = `scale(${scrollAnimationGetResultRatioByLiner(0,0.6,currentRatio)})`;
+    facesetsForMoreButton.current!.style.transform = `scale(${0.2 + scrollAnimationGetResultRatioByLiner(0.3,0.75,currentRatio)})`
+  }
+  //实现MainPage2动画效果--结束
 
   function handleClickFacesetsForMoreButton(){
-    console.log(LayoutInfo.LayoutMainBodyRef.current?.scrollTop);
+    console.log(LayoutInfo.LayoutMainBodyRef.current!.scrollTop);
   }
-
 
   return (
     <>
-      <div className = 'MainPage-Part1' ref = {MainPagePart1}>
+      <div className = 'MainPage-Part1' ref = {mainPagePart1}>
         <div className = 'black-transparent-background'>
           <div className = 'content'>
-            {mainContent}<span className='content-end'>&nbsp;</span>
+            {mainContent}<span className='content-end'></span>
           </div>
         </div>
       </div>
       
-      <div className = 'MainPage-Part2' ref = {MainPagePart2}>
+      <div className = 'MainPage-Part2' ref = {mainPagePart2}>
         <div className = 'MainPage-Part2-MainBody'>
           <div className='facesets'>
             <ul className = 'facesets-list-1'>
@@ -106,16 +172,27 @@ const MainPage = () => {
             <ul className = 'facesets-list-2'>
               {imagesArr2.current.map((item, index)=>{
                 return(
-                  <li key={index}><img src={item} ref={(el) => { if(el) imgListElementsArr.current[index] = el }}></img></li>
+                  <li key={index}><img src={item} ref={(el) => { if(el) imgListElementsArr.current[index + 7] = el }}></img></li>
                 );
               })}
             </ul>
           </div>
-          <div className = 'content'>
+          <div className = 'content' ref = {content}>
             自行设计的表情包<br/>
             基于StableDiffusion
           </div>
-          <button className='facesets-for-more-button' onClick={handleClickFacesetsForMoreButton}>了解更多</button>
+          <button className='facesets-for-more-button' onClick={handleClickFacesetsForMoreButton} ref={facesetsForMoreButton}>了解更多</button>
+        </div>
+      </div>
+      <div className = 'MainPage-Part3'>
+        <div className='MainPage-Part3-Cover'>
+          <div className='images-warpper'>            
+            <ul className='images-container'>
+              {imagesArr3.current.map((item,)=>{
+                return <li><img src={item}></img></li>
+              })}
+            </ul>
+          </div>
         </div>
       </div>
     </>
