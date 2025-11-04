@@ -1,3 +1,178 @@
-﻿.MainPage-Part1{
-  background-color: #000;
+﻿$primary-color: #0099cc;
+$primary-color-hover: #016e92;
+$secondary-color: #000000;
+.MainPage-Part1{
+  width: 100vw;
+  height: calc(100vh - 55px);
+  background-image: url('../assets/MainPage/img1.png');
+  background-size: cover;
+  display: flex;
+  flex-flow: row-reverse;
+  
+  .black-transparent-background{
+    height: calc(100vh - 55px);
+    background-color: rgba($color: #000000, $alpha: 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    @media screen and (min-width: 1200px) {
+      width: 50vw;
+    }
+    @media screen and (max-width: 1200px) {
+      width: 100vw;
+    }
+ 
+    .content{
+      color: #FFFFFF;
+      font-weight: bold;
+      font-size: 4em;
+      line-height: 4.5rem;
+      white-space: pre-line;
+      @media screen and (max-width:1200px) {
+        text-align: center;
+      }
+      @media screen and (max-width:600px) {
+        font-size: 3rem;
+        line-height: 3.5rem;
+      }
+      .content-end{
+        position: relative;
+      }
+      .content-end::before{
+        opacity: 0;
+        content: '';
+        position: absolute;
+        left: 0.2rem;
+        top: 1rem;
+        width: 2px;
+        height: 4rem;
+        background-color: #FFFFFF;
+        animation: 0.8s linear 0s infinite flash;
+        @media screen and (max-width:600px) {
+          height: 2.8rem;
+          top: 0.8rem;
+        }
+      }
+      @keyframes flash {
+        0%{
+          opacity: 0;
+        }
+        50%{
+          opacity: 0;
+        }
+        51%{
+          opacity: 1;
+        }
+        100%{
+          opacity: 1;
+        }
+      }
+    }
+  }
+}
+.MainPage-Part2{
+  height: 500vh;
+  position: relative;
+  .MainPage-Part2-MainBody{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    top: 0px;
+    position: sticky;
+    height: calc(100vh - 55px);
+    overflow: hidden;
+    .facesets{
+      margin: 12vh;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      .facesets-list-1, .facesets-list-2{
+        display: flex;
+        height: 150px;
+        list-style: none;
+        justify-content: center;
+        gap: 15px;
+        li{
+          img{
+            box-shadow: 0px 5px 5px 2px rgba($color: #000000, $alpha: 0.4);
+            border-radius: 20px;
+            display: block;
+            width: 150px;
+            height: 150px;
+          }
+        }
+  
+      }
+      .facesets-list-1{
+        li:nth-child(n+1):nth-child(-n+3){
+          display: flex;
+          flex-direction: column;
+          justify-content: end;
+          align-items: flex-end;
+
+        }
+        li:nth-child(4){
+          display: flex;
+          justify-content: end;
+          flex-direction: column;
+        }
+        li:nth-child(n+5):nth-child(-n+7){
+          display: flex;
+          flex-direction: column;
+          justify-content: end;
+          align-items: flex-start;
+
+        }
+      }
+      .facesets-list-2{
+        li:nth-child(n+1):nth-child(-n+3){
+          display: flex;
+          flex-direction: column;
+          align-items: flex-end;
+
+        }
+        li:nth-child(4){
+          display: flex;
+          flex-direction: column;
+        }
+        li:nth-child(n+5):nth-child(-n+7){
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    }
+    .content{
+      font-size: 5rem;
+      line-height: 5.5rem;
+      font-weight: bold;
+      text-align: center;
+    }
+    .facesets-for-more-button{
+      background-color: $primary-color;
+      color: #FFFFFF;
+      border-style: none;
+      border-radius: 50px;
+      padding: 10px 50px;
+      font-size: 2.5rem;
+      margin: 12vh;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .facesets-for-more-button:hover{
+      background-color: $primary-color-hover;
+    }
+    @media screen and (max-width: 800px) {
+      .facesets-for-more-button{
+        font-size: 1.5rem;
+        padding: 10px 25px;
+      }
+      .content{
+        font-size: 2rem;
+        line-height: 2.5rem;
+        font-weight: bold;
+        text-align: center;
+      }
+    }
+  }
 }

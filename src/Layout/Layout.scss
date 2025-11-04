@@ -85,6 +85,7 @@ header{
         border-radius: 50%;
         width: 35px;
         height: 35px;
+        transform: translateX(5px);
         transition: all 0.3s ease;
         cursor: pointer;
         .menu-icon{
@@ -133,7 +134,8 @@ header{
   position: absolute;
   top: 55px;
   z-index: -1;
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 

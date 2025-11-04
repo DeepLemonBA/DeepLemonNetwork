@@ -1,7 +1,8 @@
 ﻿import { Outlet, useNavigate, useLocation } from "react-router-dom"
 import '@/Layout/Layout.scss'
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import MenuIcon from '@mui/icons-material/Menu';
+
 const menuItems: MenuItem[] = [
   {
     name:'首页',
@@ -26,13 +27,13 @@ type MenuItem = {
   path: string,
   position?: number,
 }
+type LayoutInfoType = {
+  LayoutMainBodyRef: React.RefObject<HTMLDivElement | null>
+}
 const Layout = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  useEffect(() => {
-    console.log();
-  },[])
   function handleMenuClick(item:MenuItem, index:number){
     setCurrentLocationIndex(index);
     if(location.pathname === item.path){
@@ -46,8 +47,8 @@ const Layout = () => {
     console.log(targetElement.offsetLeft);
     buttonBackground.current!.style.left = targetElement.offsetLeft + 'px';
   }
-  function handleLayoutMainbodyClick(element:HTMLElement){
-    if(element.classList.contains('layout-mainbody') && mobileMenuWarpper.current!.classList.contains('active')){
+  function handleLayoutMainbodyClick(){
+    if(mobileMenuWarpper.current!.classList.contains('active')){
       mobileMenuWarpper.current!.classList.remove('active');
     }
   }
@@ -60,7 +61,10 @@ const Layout = () => {
   
   const [ currentLocationIndex, setCurrentLocationIndex ] = useState<number>(0);
   
-  
+  const LayoutInfo: LayoutInfoType = {
+    LayoutMainBodyRef: layoutMainbody,
+  }
+
   return (
     <>
       <header>
@@ -91,7 +95,7 @@ const Layout = () => {
 
           {/*移动端*/}
 
-          <menu className = 'mobile-menu-warpper active' ref={mobileMenuWarpper}>
+          <menu className = 'mobile-menu-warpper' ref={mobileMenuWarpper}>
             <span className="menu-icon-warpper"><MenuIcon className="menu-icon" onClick={()=>{mobileMenuWarpper.current!.classList.toggle('active')}}/></span>
             <ul className="mobile-menu" ref={mobileMenu}>
               {
@@ -108,10 +112,11 @@ const Layout = () => {
           </menu>
         </div>
       </header>
-      <div className="layout-mainbody" ref={layoutMainbody} onClick={(e) => handleLayoutMainbodyClick(e.target as HTMLElement)}>
-        <Outlet/>
+      <div className="layout-mainbody" ref={layoutMainbody} onClick={() => handleLayoutMainbodyClick()}>
+        <Outlet context={LayoutInfo}/>
       </div>
     </>
   )
 } 
 export default Layout
+export type {LayoutInfoType}
