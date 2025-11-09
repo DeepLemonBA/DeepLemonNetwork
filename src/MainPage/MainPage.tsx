@@ -2,6 +2,10 @@
 import './MainPage.scss'
 import { useOutletContext } from 'react-router-dom'
 import type { LayoutInfoType } from '@/Layout/Layout'  
+import LocationOnIcon from '@mui/icons-material/LocationOn';
+// import twitterLogo from '@/assets/MainPage/pixiv-logo.png'
+// import pixivLogo from '@/assets/MainPage/socialAPPLogo/pixiv-logo.png'
+
 
 import ChinoFaceExpression1 from '@/assets/MainPage/facesets/Chino2_00373_.png'
 import ChinoFaceExpression2 from '@/assets/MainPage/facesets/Chino2_00375_.png'
@@ -28,6 +32,7 @@ import tripImg7 from '@/assets/MainPage/tripimgsets/img7.png'
 import tripImg8 from '@/assets/MainPage/tripimgsets/img8.png'
 
 const MainPage = () => {
+  
   const mainContentWords = useRef<Array<string>>(Array.from(`深柠的个人站\n技术心得\n日常生活\n......`));
 
   const [ mainContent, setMainContent ] = useState<string>(''); 
@@ -46,6 +51,9 @@ const MainPage = () => {
     tripImg1,tripImg2,tripImg3,tripImg4,
     tripImg5,tripImg6,tripImg7,tripImg8
   ])
+  const imagesDiscriptionArr3 = useRef([
+    '广州市', '香港·九龙', '香港·南港岛', '广州·广州白云站','东京·涩谷','京都·清水寺','华山','西安·钟楼'
+  ])
 
   const imgListElementsArr = useRef<Array<HTMLImageElement>>([]);
   const LayoutInfo: LayoutInfoType = useOutletContext();
@@ -60,6 +68,7 @@ const MainPage = () => {
   const currentPosOfTripImageContainer = useRef<number>(0);
   //初始化
   useEffect(() => {
+    
     //指派事件
     function windowResizeScrollAnimation(){
 
@@ -225,14 +234,34 @@ const MainPage = () => {
         <div className='MainPage-Part3-Cover'>
           <div className='images-warpper'>            
             <ul className='images-container' ref = {tripImagesContainer}>
-              {imagesArr3.current.map((item)=>{
-                return <li><img src={item} onMouseOver={handleTripImgMouseOver} onMouseOut={handleTripImgMouseOut}></img></li>
+              {imagesArr3.current.map((item,index)=>{
+                return (
+                <li>
+                  <img src={item} onMouseOver={handleTripImgMouseOver} onMouseOut={handleTripImgMouseOut}></img>
+                  <div className='trip-image-info'>
+                    <LocationOnIcon className='icon'/><span>{imagesDiscriptionArr3.current[index]}</span>
+                  </div>
+                </li>)
               })}
               {imagesArr3.current.map((item,index)=>{
                 if(index === 0){
-                  return <li ref={tripImageLIFirstInArray2}><img src={item} onMouseOver={handleTripImgMouseOver} onMouseOut={handleTripImgMouseOut}></img></li>
+                  return (
+                    <li ref={tripImageLIFirstInArray2}>
+                      <img src={item} onMouseOver={handleTripImgMouseOver} onMouseOut={handleTripImgMouseOut}></img>
+                      <div className='trip-image-info'>
+                        <LocationOnIcon className='icon'/><span>{imagesDiscriptionArr3.current[index]}</span>
+                      </div>
+                    </li>
+                  )
                 }else{
-                  return <li><img src={item} onMouseOver={handleTripImgMouseOver} onMouseOut={handleTripImgMouseOut}></img></li>
+                  return (
+                    <li>
+                      <img src={item} onMouseOver={handleTripImgMouseOver} onMouseOut={handleTripImgMouseOut}></img>
+                        <div className='trip-image-info'>
+                        <LocationOnIcon className='icon'/><span>{imagesDiscriptionArr3.current[index]}</span>
+                      </div>
+                    </li>
+                  )
                 }
               })}
             </ul>

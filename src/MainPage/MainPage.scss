@@ -204,6 +204,16 @@ $secondary-color: #000000;
         list-style: none;
         height: 100%;
         li{
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 15px;
+          .trip-image-info{
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+          }
           img{
             border-radius: 20px;
             height: 100%;

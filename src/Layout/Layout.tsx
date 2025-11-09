@@ -1,8 +1,7 @@
-﻿import { Outlet, useNavigate, useLocation } from "react-router-dom"
+﻿import { Outlet, useNavigate } from "react-router-dom"
 import '@/Layout/Layout.scss'
 import { useRef, useState } from "react";
 import MenuIcon from '@mui/icons-material/Menu';
-
 const menuItems: MenuItem[] = [
   {
     name:'首页',
@@ -18,7 +17,7 @@ const menuItems: MenuItem[] = [
   },
   {
     name:'关于',
-    path:'/',
+    path:'/About',
     position:50,
   }
 ];
@@ -31,17 +30,11 @@ type LayoutInfoType = {
   LayoutMainBodyRef: React.RefObject<HTMLDivElement | null>
 }
 const Layout = () => {
-  const location = useLocation();
   const navigate = useNavigate();
-
+  //也用于scroll和resize事件
   function handleMenuClick(item:MenuItem, index:number){
     setCurrentLocationIndex(index);
-    if(location.pathname === item.path){
-      console.log("两者域名相等，比较滚动距离");
-    }else{
-      navigate(item.path);
-    }
-    
+    navigate(item.path);
   }
   function handleButtonBackgroundMove(targetElement: HTMLButtonElement){
     console.log(targetElement.offsetLeft);
