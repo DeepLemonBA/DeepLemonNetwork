@@ -1,0 +1,90 @@
+﻿$primary-color: #0099cc;
+$primary-color-hover: #016e92;
+.blog-nav{
+  width: 25%;
+  height: auto;
+  max-height: calc(80vh - 55px);
+  position: sticky;
+  top: 15px;
+  padding: 10px;
+  overflow-y: auto;
+  :last-child{
+    margin-bottom: 0px;
+  }
+  ul{
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    overflow-y: hidden;
+    list-style: none;
+    border-radius: 10px;
+    background-color: rgb(220, 220, 220);
+    transition: all 0.3s ease;
+    .ulTitle{
+      cursor: pointer;
+      border-radius: 10px;
+      padding: 5px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: $primary-color;
+      color: #FFFFFF;
+      .expand-icon{
+        cursor: pointer;
+        background-color: $primary-color;
+        color: #FFFFFF;
+        border-radius: 50%;
+        height: 100%;
+        aspect-ratio: 1;
+        transition: all 0.3s ease;
+      }
+      .expand-icon:hover{
+        background-color: $primary-color-hover;
+      }
+      
+    }
+    .normalLi{
+      margin-top: 5px;
+      margin-left: 10px;
+      margin-right: 10px;
+      padding-left: 10px;
+      height: 2rem;
+      line-height: 2rem;
+      cursor: pointer;
+      transition: all 0.5s ease;
+      border-radius: 10px;
+      
+    }
+    .normalLi.active, .normalLi:hover{
+      color: #FFFFFF;
+      background-color: $primary-color;
+    }
+  }
+
+  ul.active{
+    
+    background-color: rgb(220, 220, 220);
+    cursor: auto;
+    .ulTitle{
+      .expand-icon{
+        transform: rotate(180deg);
+      }
+    }
+  }
+  @media screen and (max-width: 900px) {
+    max-height: 3000px;
+    ul{
+      .ulTitle{
+        padding: 15px 15px; 
+      }
+      .normalLi{
+        height: 3rem;
+        line-height: 3rem;
+        background-color: rgb(200, 200, 200);
+      }
+    }
+    width: 100%;
+    max-height: auto;
+    position: relative;
+    top: 0px;
+  }
+}
