@@ -1,0 +1,51 @@
+﻿$primary-color: #0099cc;
+$primary-color-hover: #016e92;
+.image-shower{
+
+  position: fixed;
+  top: 55px;
+  left: 0px;
+  background-color: rgba($color: #000000, $alpha: 0.4);
+  width: 100vw;
+  height: calc(100vh - 55px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  .image-warpper{
+    position: relative;
+    img{
+      display: block;
+      object-fit: contain;
+      width: 100%;
+      height: 100%;
+    }
+    .img-funciton{
+      height: fit-content;
+      position: absolute;
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      .img-function-group{
+        display: flex;
+        gap: 15px;
+        span{
+          .icon{
+            display: block;
+            font-size: 3rem;
+            color: #ffffff;
+            background-color: $primary-color;
+            border-radius: 50%;
+            aspect-ratio: 1;
+            padding: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+          }
+          .icon:hover{
+            background-color: $primary-color-hover;
+          }
+        }
+      }
+    }
+  }
+}

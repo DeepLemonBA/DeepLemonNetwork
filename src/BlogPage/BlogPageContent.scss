@@ -1,0 +1,88 @@
+﻿$primary-color: #0099cc;
+$primary-color-hover: #016e92;
+.blog-page-content{
+  margin: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  /*标题*/
+  h1{
+    text-align: center;
+  }
+  p{
+    text-indent: 2rem;
+  }
+  .blog-page-content-list{
+    padding-left: 2rem;
+    list-style: none;
+    li{
+      display: flex;
+      flex-direction: column;
+    }
+  }
+  .download-icon{
+    font-size: 1.2rem;
+  }
+  .blog-link:link, .blog-link:visited{
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    background-color: $primary-color;
+    text-decoration: none;
+    color: #FFFFFF;
+    padding: 5px 10px;
+    margin: 2px 2px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+  }
+  .blog-link:hover, .blog-link:active{
+    background-color: $primary-color-hover;
+  }
+
+  /*note提示*/
+  .note-warpper{
+    color: rgb(100, 100, 100);;
+    width: 100%;
+    height: fit-content;
+    background-color: rgb(220, 220, 220);
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    &::before{
+      content: '';
+      background-color: rgb(200, 200, 200);
+      height: auto;
+      width: 10px;
+    }
+    .note{
+      width: 95%;
+      margin: 15px;
+      margin-bottom: 25px;
+    }
+  }
+  /*方形图片展示框*/
+  .square-pictures-warpper{
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 10px;
+    .picture-warpper{
+      width: auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      img{
+        width: 100%;
+        object-fit: contain;
+      }
+      
+    }
+    .picture-warpper:hover{
+      opacity: 0.8;
+      transform: scale(1.05);
+    }
+    
+  }
+}

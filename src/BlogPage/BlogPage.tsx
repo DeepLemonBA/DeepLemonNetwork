@@ -1,5 +1,6 @@
 ﻿import '@/BlogPage/BlogPage.scss'
-import LeftNavigation from '@/LeftNavigation/LeftNavigation';
+import LeftNavigation from '@/components/LeftNavigation/LeftNavigation';
+import { Outlet } from 'react-router-dom';
 const leftContents = [
   {
     title: '技术类',
@@ -69,13 +70,25 @@ const leftContents = [
       }
     ]
   },
+  {
+    title: '动漫类',
+    type: 'main',
+    children:[
+      {
+        title: '基于Stable Diffusion创作的智乃表情包',
+        type: 'sub-title',
+        href:'/BlogPage/BlogPage1xxx3xxx0',
+      }
+    ]
+
+  }
 ] 
 const BlogPage = () => {
   return (
     <div className="blog-page">
       <LeftNavigation leftContents={leftContents}/>
       <div className="blog-body panel">
-        
+        <Outlet/>
       </div>
     </div>
   )
