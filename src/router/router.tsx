@@ -5,8 +5,8 @@ import BlogPage from "@/BlogPage/BlogPage";
 import TinyProjectsPage from "@/TinyProjectsPage/TinyProjectsPage";
 import About from "@/About/about";
 import NotFound from "@/NotFound/NotFound";
-
-import BlogPageContent1 from "@/BlogPage/animate/BlogPageContent1";
+import BlogPageContent2x0 from "@/BlogPage/animate/BlogPage2x0";
+import BlogPageMusic from "@/BlogPage/musicRecommendation/BlogPageMusic";
 const router = createBrowserRouter([
   {
     path: '/',
@@ -21,8 +21,12 @@ const router = createBrowserRouter([
         element:<BlogPage/>,
         children: [
           {
-            path:'/BlogPage/BlogPage1xxx3xxx0',
-            element: <BlogPageContent1/>
+            path:'/BlogPage/BlogPage2x0',
+            element: <BlogPageContent2x0/>
+          },
+          {
+            path:'/BlogPage/BlogPageMusic',
+            element: <BlogPageMusic/>
           }
         ]
       },

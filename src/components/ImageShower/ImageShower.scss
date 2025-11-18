@@ -20,6 +20,17 @@ $primary-color-hover: #016e92;
       width: 100%;
       height: 100%;
     }
+    .image-shower-info{
+      width: 100%;
+      text-align: center;
+      color: white;
+      position: absolute;
+      span{
+        background-color: $primary-color;
+        padding: 10px 15px;
+        border-radius: 10px;
+      }
+    }
     .img-funciton{
       height: fit-content;
       position: absolute;

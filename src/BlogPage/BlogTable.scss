@@ -1,0 +1,25 @@
+table{
+  text-align: center;
+  thead{
+    tr{
+      th{
+        background-color: rgb(200, 200, 200);
+      }
+    }
+  }
+  tbody{
+    tr{
+      height: 30px;
+    }
+    tr:nth-child(2n+1){
+      th,td{
+        background-color: rgb(220, 220, 220);
+      }
+    }
+    tr:nth-child(2n){
+      th,td{
+        background-color: rgb(200, 200, 200);
+      }
+    }
+  }
+}

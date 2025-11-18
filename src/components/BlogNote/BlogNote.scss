@@ -1,0 +1,27 @@
+/*note提示*/
+.note-warpper{
+  color: rgb(100, 100, 100);;
+  width: 100%;
+  height: fit-content;
+  background-color: rgb(220, 220, 220);
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  h3{
+    text-align: start;
+  }
+  &::before{
+    content: '';
+    background-color: rgb(200, 200, 200);
+    height: auto;
+    width: 10px;
+  }
+  .note{
+    width: 95%;
+    margin: 15px;
+    margin-bottom: 25px;
+    p{
+      margin-top: 5px;
+    }
+  }
+}

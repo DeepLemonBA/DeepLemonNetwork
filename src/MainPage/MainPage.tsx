@@ -127,9 +127,7 @@ const MainPage = () => {
     currentPointRatio:number,
   ){
     if(currentPointRatio < startPointRatio) return 0;
-    else if(currentPointRatio === startPointRatio){
-      return 0;
-    }
+    else if(currentPointRatio === startPointRatio)return 0;
     else if(currentPointRatio > endPointRatio) return 1;
     return 1 - (endPointRatio - currentPointRatio) / (endPointRatio - startPointRatio)
   }

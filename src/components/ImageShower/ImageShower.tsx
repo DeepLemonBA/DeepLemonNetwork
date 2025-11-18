@@ -13,6 +13,7 @@ const ImageShower = (prop: ImageShowerPropType) => {
   const imgWarpper = useRef<HTMLDivElement>(null);
   const img = useRef<HTMLImageElement>(null);
   const imgFunction = useRef<HTMLDivElement>(null);
+  const imgShowerInfo = useRef<HTMLDivElement>(null);
   const [ currentSrcIndex, setCurrentSrcIndex ] = useState<number>(prop.inputSrcIndex);
   //实现图片下载
   function handleDownloadImage(){
@@ -46,7 +47,6 @@ const ImageShower = (prop: ImageShowerPropType) => {
   }
   
   useEffect(() => {
-    imgFunction.current!.style.bottom = (-imgFunction.current!.offsetHeight - 15) + 'px';
     function imgOnload(){
       if(imgWarpper.current!.offsetWidth > imgWarpper.current!.offsetHeight){
         imgWarpper.current!.style.maxHeight = 'auto';
@@ -55,6 +55,8 @@ const ImageShower = (prop: ImageShowerPropType) => {
         imgWarpper.current!.style.maxHeight = 'calc(80% - 55px)';
         imgWarpper.current!.style.maxWidth = 'auto';
       }
+      imgFunction.current!.style.bottom = (-imgFunction.current!.offsetHeight - 15) + 'px';
+      imgShowerInfo.current!.style.top = (-imgShowerInfo.current!.offsetHeight - 25) + 'px';
       img.current!.removeEventListener('load', imgOnload);
     }
     img.current!.addEventListener('load', imgOnload);
@@ -67,9 +69,9 @@ const ImageShower = (prop: ImageShowerPropType) => {
 
   return(
     <div className="image-shower">
-      <div>test</div>
-      <div className='image-warpper' ref = {imgWarpper}> 
-        <img src = {prop.srcArray[currentSrcIndex]} ref = {img}>  
+      <div className='image-warpper' ref={imgWarpper}> 
+        <div className='image-shower-info' ref={imgShowerInfo}><span>第{currentSrcIndex + 1}张，共{prop.srcArray.length}张</span></div>
+        <img src={prop.srcArray[currentSrcIndex]} ref={img}>  
         </img>
         <div className='img-funciton' ref = {imgFunction}>
           <div className='img-function-group'>

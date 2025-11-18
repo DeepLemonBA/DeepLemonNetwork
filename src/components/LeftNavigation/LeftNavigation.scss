@@ -28,6 +28,7 @@ $primary-color-hover: #016e92;
       align-items: center;
       background-color: $primary-color;
       color: #FFFFFF;
+      
       .expand-icon{
         cursor: pointer;
         background-color: $primary-color;
@@ -43,6 +44,7 @@ $primary-color-hover: #016e92;
       
     }
     .normalLi{
+      text-overflow: ellipsis;
       margin-top: 5px;
       margin-left: 10px;
       margin-right: 10px;
@@ -52,8 +54,9 @@ $primary-color-hover: #016e92;
       cursor: pointer;
       transition: all 0.5s ease;
       border-radius: 10px;
-      text-overflow:ellipsis;
-      overflow:hidden;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      white-space: nowrap;
     }
     .normalLi.active, .normalLi:hover{
       color: #FFFFFF;

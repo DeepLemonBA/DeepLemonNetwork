@@ -1,8 +1,7 @@
 ﻿import '@/components/LeftNavigation/LeftNavigation.scss'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { useRef, useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { useLocation } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 type LeftContentsChildren = {
   title: string,
   type: string,
@@ -19,8 +18,8 @@ type LeftNavigationProp = {
 }
 type navActiveItem = [number, number];
 const LeftNavigation = (prop: LeftNavigationProp) => {
-  const location = useLocation();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams(); 
   const navUlElements = useRef<(HTMLUListElement | null)[]>([]);
   const navTitleHeight = useRef<number>(0);
   const navSubTitleHeight = useRef<number>(0);
@@ -65,9 +64,12 @@ const LeftNavigation = (prop: LeftNavigationProp) => {
       navULElement!.style.height = navTitleHeight.current + 'px';
     }
     //获取地址并激活对应选项
-    const index1 = +location.pathname.split('xxx')[1];
-    const index2 = +location.pathname.split('xxx')[2];
-    setNavActiveItem([index1, index2]);
+    if(searchParams.get('index') && searchParams.get('childIndex')){
+      const index1 = +searchParams.get('index')!;
+      const index2 = +searchParams.get('childIndex')!;
+      console.log(index1, index2);
+      setNavActiveItem([index1, index2]);
+    }
   }, [])
 
   return(
@@ -91,7 +93,6 @@ const LeftNavigation = (prop: LeftNavigationProp) => {
                   key={parseInt(index.toString() + childIndex)} 
                   onClick={() => handleClick(index, childIndex, childItem.href)}
                 >
-
                   {childItem.title}
                 </li>
               )

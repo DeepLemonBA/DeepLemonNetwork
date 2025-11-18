@@ -1,0 +1,23 @@
+.square-pictures-warpper{
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 10px;
+  .picture-warpper{
+    width: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    img{
+      width: 100%;
+      object-fit: contain;
+    }
+    
+  }
+  .picture-warpper:hover{
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
