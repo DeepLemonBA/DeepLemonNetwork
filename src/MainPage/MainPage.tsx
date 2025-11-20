@@ -167,7 +167,6 @@ const MainPage = () => {
   function tripImagesShowImplement(speed: number, interval: number){
     async function tripImagesShow(){ 
       if(tripImageLIFirstInArray2.current!.getBoundingClientRect().x < 0){
-        console.log("w");
         currentPosOfTripImageContainer.current = tripImageLIFirstInArray2.current!.getBoundingClientRect().x - speed
         tripImagesContainer.current!.style.left = currentPosOfTripImageContainer.current + 'px';
         tripImageShowTimer.current = setTimeout(tripImagesShow ,interval);
@@ -198,7 +197,9 @@ const MainPage = () => {
       <div className = 'MainPage-Part1' ref = {mainPagePart1}>
         <div className = 'black-transparent-background'>
           <div className = 'content'>
-            {mainContent}<span className='content-end'></span>
+            {mainContent}<span className='content-end'>
+              <span className='content-end-word'>1145141919810</span>
+            </span>
           </div>
         </div>
       </div>
@@ -253,7 +254,7 @@ const MainPage = () => {
                   )
                 }else{
                   return (
-                    <li>
+                    <li> 
                       <img src={item} onMouseOver={handleTripImgMouseOver} onMouseOut={handleTripImgMouseOut}></img>
                         <div className='trip-image-info'>
                         <LocationOnIcon className='icon'/><span>{imagesDiscriptionArr3.current[index]}</span>

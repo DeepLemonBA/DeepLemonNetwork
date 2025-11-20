@@ -4,7 +4,7 @@ import ImageShower from '@/components/ImageShower/ImageShower';
 import { useState } from 'react';
 import BlogNote from '@/components/BlogNote/BlogNote';
 import SameImagesList from '@/components/SameImagesList/SameImagesList';
-import '@/BlogPage/BlogTable.scss'
+// import '@/BlogPage/BlogTable.scss'
 const images = import.meta.glob('@/assets/MainPage/facesets/*.png');
 const imagesUrl = Object.values(images).map((item) => item.name)
 const BlogPageContent2x0 = () => {

@@ -1,10 +1,9 @@
-import bilibiliIcon from '@/assets/About/icon/bili_icon.png'
-import pixivIcon from '@/assets/About/icon/pixiv_icon.png'
-import XIcon from '@/assets/About/icon/x_icon.png'
-import googleIcon from '@/assets/About/icon/google_icon.png'
-import youtubeIcon from '@/assets/About/icon/youtube_icon.png'
-import QQIcon from '@/assets/About/icon/qq_icon.png'
-
+import bilibiliIcon from '@/assets/icon/bili_icon.png'
+import pixivIcon from '@/assets/icon/pixiv_icon.png'
+import XIcon from '@/assets/icon/x_icon.png'
+import googleIcon from '@/assets/icon/google_icon.png'
+import youtubeIcon from '@/assets/icon/youtube_icon.png'
+import QQIcon from '@/assets/icon/qq_icon.png'
 import ChinoNetwork_QQ_QRCODE from '@/assets/About/qq_chino_network_qrcode.jpg'
 
 const personalInfo = [

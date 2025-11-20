@@ -1,5 +1,4 @@
-﻿$primary-color: #0099cc;
-$primary-color-hover: #016e92;
+﻿
 .blog-nav{
   width: 25%;
   height: auto;
@@ -17,7 +16,7 @@ $primary-color-hover: #016e92;
     overflow-y: hidden;
     list-style: none;
     border-radius: 10px;
-    background-color: rgb(220, 220, 220);
+    background-color: var(--grey-color);
     transition: all 0.3s ease;
     .ulTitle{
       cursor: pointer;
@@ -26,20 +25,20 @@ $primary-color-hover: #016e92;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background-color: $primary-color;
-      color: #FFFFFF;
+      background-color: var(--primary-color);
+      color: var(--button-font-color);
       
       .expand-icon{
         cursor: pointer;
-        background-color: $primary-color;
-        color: #FFFFFF;
+        background-color: var(--primary-color);
+        color: var(--button-font-color);
         border-radius: 50%;
         height: 100%;
         aspect-ratio: 1;
         transition: all 0.3s ease;
       }
       .expand-icon:hover{
-        background-color: $primary-color-hover;
+        background-color: var(--primary-color-hover);
       }
       
     }
@@ -59,14 +58,14 @@ $primary-color-hover: #016e92;
       white-space: nowrap;
     }
     .normalLi.active, .normalLi:hover{
-      color: #FFFFFF;
-      background-color: $primary-color;
+      color: var(--button-font-color);
+      background-color: var(--primary-color);
     }
   }
 
   ul.active{
     
-    background-color: rgb(220, 220, 220);
+    background-color: var(--grey-color);
     cursor: auto;
     .ulTitle{
       .expand-icon{
@@ -75,7 +74,6 @@ $primary-color-hover: #016e92;
     }
   }
   @media screen and (max-width: 900px) {
-    max-height: 3000px;
     ul{
       .ulTitle{
         padding: 15px 15px; 
@@ -83,7 +81,7 @@ $primary-color-hover: #016e92;
       .normalLi{
         height: 3rem;
         line-height: 3rem;
-        background-color: rgb(200, 200, 200);
+        background-color: var(--dark-grey-color);
       }
     }
     width: 100%;

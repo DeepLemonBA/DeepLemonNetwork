@@ -1,19 +1,12 @@
 ﻿import { useState } from 'react';
-// import HourglassEmptyIcon from '@mui/icons-material/HourglassEmpty';
 
-
-import bilibiliIcon from '@/assets/About/icon/bili_icon.png'
-import pixivIcon from '@/assets/About/icon/pixiv_icon.png'
-import XIcon from '@/assets/About/icon/x_icon.png'
-import googleIcon from '@/assets/About/icon/google_icon.png'
-import QQIcon from '@/assets/About/icon/qq_icon.png'
-import ChinoNetwork_QQ_QRCODE from '@/assets/About/qq_chino_network_qrcode.jpg'
 import '@/About/about.scss'
 import '@/BlogPage/BlogPageContent.scss'
 import ImageShower from '@/components/ImageShower/ImageShower';
 
 import personalDevices from './personalDevices.tsx';
 import personalInfo from './personalInfo.ts';
+import Minato1 from '@/assets/About/friendlLink/Minato1.jpg'
 const About = () => {
 
   const [isImageShowerClose, setIsImageShowerClose] = useState<Boolean>(true);
@@ -47,8 +40,10 @@ const About = () => {
         {/* <div className = 'waiting' ><HourglassEmptyIcon sx={{fontSize:'2.5rem'}}/><span>敬请期待</span></div> */}
       </div>
       <div className='panel about-the-web-site'>
-          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <h3>关于本站</h3>
+        <p>
           本站是深柠的个人站，该网站建设目的是为了更好地分享自己的人生体验和学习技术的经历。
+        </p>
       </div>
       <div className='panel personal-devices'>
         <h3>个人设备</h3>
@@ -81,10 +76,20 @@ const About = () => {
             )
           })}
         </ul>
-        {/* <div className='waiting'><HourglassEmptyIcon sx={{fontSize:'2.5rem'}}/><span>敬请期待</span></div> */}
+      </div>
+      <div className='panel friends-link'>
+        <h3>友情链接</h3>
+        <ul className='friends-link-details'>
+          <li className='friend-link'>
+            <a href='/'><img src = {Minato1}/></a>
+            <div className='friend-link-content'>Minato</div>
+          </li>
+
+        </ul>
       </div>
       {!isImageShowerClose && <ImageShower imgClose={()=>{setIsImageShowerClose(true)}} inputSrcIndex={0} srcArray={imageShowerArray}/>}
     </div>
+    
   )
 }
 export default About;

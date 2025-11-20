@@ -122,7 +122,7 @@ const BlogPageMusic = () => {
             <SkipPreviousIcon/>上一首
           </a>
           <a target="_blank" className = 'blog-link' href={`https://www.bilibili.com/video/${musicList[musicIndex].bvid}`}><OndemandVideoIcon/>点此查看原视频</a>
-            {lyricData.length !== 0 && <button onClick={handleLyricScrollFollowingVideo}>
+            {lyricData.length !== 0 && <button className = 'blog-button' onClick={handleLyricScrollFollowingVideo}>
               {isLyricScrollFollowingVideo ? <HdrWeakIcon/> : <HdrStrongIcon/> }
               {isLyricScrollFollowingVideo ? '取消歌词跟随视频' : '开启歌词跟随视频' }
             </button>}

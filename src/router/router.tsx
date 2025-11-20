@@ -2,6 +2,7 @@
 import Layout from "@/Layout/Layout";
 import MainPage from "@/MainPage/MainPage";
 import BlogPage from "@/BlogPage/BlogPage";
+import BlogPageEnter from "@/BlogPage/BlogPageEnter/BlogPageEnter"
 import TinyProjectsPage from "@/TinyProjectsPage/TinyProjectsPage";
 import About from "@/About/about";
 import NotFound from "@/NotFound/NotFound";
@@ -20,6 +21,10 @@ const router = createBrowserRouter([
         path: '/BlogPage',
         element:<BlogPage/>,
         children: [
+          {
+            path: '/BlogPage',
+            element: <BlogPageEnter/>
+          },
           {
             path:'/BlogPage/BlogPage2x0',
             element: <BlogPageContent2x0/>

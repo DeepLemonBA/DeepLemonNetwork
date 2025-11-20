@@ -1,5 +1,3 @@
-$primary-color: #0099cc;
-$primary-color-hover: #016e92;
 .blog-page-music-funciton{
   display: flex;
   flex-wrap: wrap;
@@ -18,18 +16,12 @@ video{
   align-self: center;
   
 }
-.blog-link.disable{
-  &, &:link, &:visited, &:hover, &:active{
-    cursor:default;
-    transition: none;
-    background-color: rgb(200, 200, 200);
-  }
-}
+
 .lyric-container{
   width: 100%;
   height: calc(50vh - 55px);
   border-radius: 20px;
-  background-color: rgb(220, 220, 220);
+  background-color: var(--grey-color);
   display: flex;
   justify-content: center;
   overflow-y: auto;
@@ -47,27 +39,28 @@ video{
     height: fit-content;
     
     li{
+      cursor: pointer;
       text-align: center;
       width: fit-content;
-      background-color: rgb(200, 200, 200);
-      color: black;
+      background-color: var(--dark-grey-color);
+      color: var(--main-font-color);
       padding: 10px 15px;
       border-radius: 15px;
       transition: all 0.3s ease;
-      cursor: pointer;
       &:hover{
-        background-color: $primary-color-hover;
-        color: white;
+        cursor: pointer;
+        background-color: var(--primary-color-hover);
+        color: var(--button-font-color);
       }
 
       &.active{
         cursor: auto;
-        background-color: $primary-color;
-        color: white;
+        background-color: var(--primary-color);
+        color: var(--button-font-color);
         transform: scale(1.05);
         &:hover{
-          background-color: $primary-color;
-          color: white;
+          background-color: var(--primary-color);
+          color: var(--button-font-color);
         }
       }
     }

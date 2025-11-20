@@ -1,30 +1,5 @@
-﻿$primary-color: #0099cc;
-$primary-color-hover: #016e92;
+﻿
   .About{
-
-    .blog-link, .blog-link:link, .blog-link:visited, button{
-      display: flex;
-      align-items: center;
-      width: fit-content;
-      height: fit-content;
-      font-size: 1rem;
-      background-color: $primary-color;
-      text-decoration: none;
-      color: #FFFFFF;
-      padding: 5px 10px;
-      margin: 2px 2px;
-      border-radius: 10px;
-      transition: all 0.3s ease;
-      border: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .blog-link:hover, .blog-link:active, button:hover{
-      background-color: $primary-color-hover;
-    }
-
     min-height: calc(100vh - 55px);
     width: 80%;
     max-width: 1200px;
@@ -33,29 +8,29 @@ $primary-color-hover: #016e92;
     display: grid;
     gap: 15px;
     grid-template-columns: minmax(0, 1fr) minmax(0,1fr);
-    grid-template-rows:100px 300px;
+    grid-template-rows:100px 300px auto;
     position: relative;
     .panel{
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
       max-width: 100%;
-      background-color: #FFFFFF;
+      background-color: var(--secondary-color);
       border-radius: 20px;
       padding: 10px 15px;
-      box-shadow: 0px 3px 3px 3px rgba($color: #000000, $alpha: 0.2);
+      box-shadow: 0px 0px 3px 0px var(--shadow-color);
     }
     .waiting{
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-grow: 1;
-        font-size: 2rem;
-        color: rgb(172, 172, 172);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-grow: 1;
+      font-size: 2rem;
+      color: var(--dark-grey-color)
     }
     .personal-info{
       grid-row-start: 1;
       grid-row-end: 3;
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
       .personal-info-details{
         list-style: none;
         display: flex;
@@ -67,25 +42,25 @@ $primary-color-hover: #016e92;
           display: flex;
           align-items: center;
           border-radius: 10px;
-          background-color: rgb(220, 220, 220);
+          background-color: var(--grey-color);
           transition: all 0.3s ease;
           cursor: pointer;
           min-width: 0;
           &, &:link, &:visited ,&:hover, &:active{
-            color: black;
+            color: var(--main-font-color);
             text-decoration: none;
           }
 
           .personal-info-icon{
             width: 150px;
-            color: white;
+            color: var(--button-font-color);
             display: flex;
             align-items: center;
             justify-content: center;
             border-radius: 10px;
             gap: 10px;
             padding: 5px 10px;
-            background-color: $primary-color;
+            background-color: var(--primary-color);
             img{
               width: 1.8rem;
               height: auto;
@@ -102,15 +77,18 @@ $primary-color-hover: #016e92;
             text-overflow: ellipsis;    /* 显示省略号 */
           }
           &:hover{
-            background-color: rgb(200, 200, 200)
+            background-color: var(--dark-grey-color);
           }
         }
       }
     }
+    .about-the-web-site{
+      overflow: auto;
+      p{
+        text-indent: 2rem;
+      }
+    }
     .personal-devices{
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
       .personal-devices-details{
         list-style: none;
         display: flex;
@@ -130,8 +108,8 @@ $primary-color-hover: #016e92;
           justify-content: center;
           align-items: center;
           border-radius: 10px;
-          color: #FFFFFF;
-          background-color: $primary-color;
+          color: var(--button-font-color);
+          background-color: var(--primary-color);
           transition: all 0.3s ease;
           .personal-device-name{
             font-size: 1rem;
@@ -148,22 +126,60 @@ $primary-color-hover: #016e92;
             opacity: 0.95;
             width: 100%;
             height: 100%;
-            background-color: rgb(200, 200, 200);
-            border-radius: 10px;
-            color: #000000;
+            background-color: var(--dark-grey-color);
+            border-radius: 10px;       
           }
           &:hover{
-            background-color: $primary-color-hover;
+            background-color: var(--primary-color-hover);
 
           }
         }
 
       }
     }
+    .friends-link{
+      height: fit-content;
+      grid-column-start: 1;
+      grid-column-end: 3;
+      .friends-link-details{
+        list-style: none;
+        display: flex;
+        gap: 15px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        .friend-link{
+          display: flex;
+          flex-direction: column;
+          gap: 5px;
+          .friend-link-content{
+            text-align: center;
+            max-width: 100%;
+            overflow: hidden;
+            text-wrap: nowrap;
+            text-overflow: ellipsis;
+          }
+          border-radius: 10px;
+          width: 75px;
+          transition: all 0.3s ease;
+          cursor: pointer;
+          &:hover{
+            transform: scale(1.05);
+          }
+          img{
+            display: block;
+            width: 75px;
+            aspect-ratio: 1;
+            object-fit: contain;
+            border-radius: 10px;
+          }
+        }
+      }
+    }
     @media screen and (max-width:800px) {
       width: 95%;
       grid-template-columns: minmax(0, 1fr);
-      grid-template-rows:minmax(0,3fr) minmax(0,1fr) minmax(0,2fr);
+      grid-template-rows:minmax(0,1fr) auto auto auto;
       // display: flex;
       // flex-direction: column;
       position: relative;
@@ -172,6 +188,10 @@ $primary-color-hover: #016e92;
         grid-row-end: 2;
         display: flex;
         flex-direction: column;
+      }
+      .friends-link{
+        grid-column-start: auto;
+        grid-column-end: auto;
       }
     }
   }

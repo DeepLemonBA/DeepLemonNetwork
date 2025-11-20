@@ -1,11 +1,11 @@
-﻿$primary-color: #0099cc;
-$primary-color-hover: #016e92;
+﻿
 .blog-page-content{
-  margin: 20px;
+  margin: 20px auto;
+  padding: 0px 20px;
   display: flex;
   flex-direction: column;
   gap: 15px;
-  /*标题*/
+  max-width: 900px;
   h1,h2,h3,h4,h5,h6{
     text-align: center;
   }
@@ -17,36 +17,5 @@ $primary-color-hover: #016e92;
   }
   .download-icon{
     font-size: 1.2rem;
-  }
-  .blog-link, .blog-link:link, .blog-link:visited, button{
-    display: flex;
-    align-items: center;
-    width: fit-content;
-    height: fit-content;
-    font-size: 1rem;
-    background-color: $primary-color;
-    text-decoration: none;
-    color: #FFFFFF;
-    padding: 5px 10px;
-    margin: 2px 2px;
-    border-radius: 10px;
-    transition: all 0.3s ease;
-    border: none;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    // .blog-checkbox{
-    //   height: 1.2rem;
-    //   aspect-ratio: 1;
-    //   background-color: white;
-    //   border: 0.2rem solid black;
-    //   &.active{
-    //     background-color: $primary-color-hover;
-    //   }
-    // }
-  }
-  .blog-link:hover, .blog-link:active, button:hover{
-    background-color: $primary-color-hover;
   }
 }
