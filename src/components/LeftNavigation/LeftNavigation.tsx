@@ -14,6 +14,7 @@ type LeftContent = {
 }
 type LeftNavigationProp = {
   leftContents: LeftContent[],
+  ref?: React.RefObject<HTMLElement | null>,
   onClick?: () => void
 }
 type navActiveItem = [number, number];
@@ -53,9 +54,7 @@ const LeftNavigation = (prop: LeftNavigationProp) => {
       handleNavTitleClickWhenToActive(index);
     }
   }
-
-  useEffect(() => {
-    //获取左侧导航栏标题和副标题的高度
+  function resetLeftNavigationLayout(){
     const titleHeight = (navUlElements.current[0]!.querySelector('.ulTitle') as HTMLElement).offsetHeight;
     const subTitleHeight = (navUlElements.current[0]?.querySelector('.normalLi') as HTMLElement).offsetHeight;
     navTitleHeight.current = titleHeight!;
@@ -63,6 +62,10 @@ const LeftNavigation = (prop: LeftNavigationProp) => {
     for(const navULElement of navUlElements.current){
       navULElement!.style.height = navTitleHeight.current + 'px';
     }
+  }
+  useEffect(() => {
+    resetLeftNavigationLayout();
+    window.addEventListener('resize', resetLeftNavigationLayout);
     //获取地址并激活对应选项
     if(searchParams.get('index') && searchParams.get('childIndex')){
       const index1 = +searchParams.get('index')!;
@@ -70,10 +73,13 @@ const LeftNavigation = (prop: LeftNavigationProp) => {
       console.log(index1, index2);
       setNavActiveItem([index1, index2]);
     }
+    return () => {
+      window.removeEventListener('resize', resetLeftNavigationLayout);
+    }
   }, [])
 
   return(
-    <nav className="blog-nav panel">
+    <nav className="blog-nav panel" ref = {prop.ref ? prop.ref : null}>
       {prop.leftContents.map((item, index) => {
         return(
           <ul 
