@@ -110,3 +110,6 @@ const LeftNavigation = (prop: LeftNavigationProp) => {
   )
 }
 export default LeftNavigation
+export type {
+  LeftContent
+}

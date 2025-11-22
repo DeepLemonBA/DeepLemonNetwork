@@ -8,7 +8,7 @@
     display: grid;
     gap: 15px;
     grid-template-columns: minmax(0, 1fr) minmax(0,1fr);
-    grid-template-rows:100px 300px auto;
+    grid-template-rows:400px auto;
     position: relative;
     .panel{
       display: flex;
@@ -29,8 +29,6 @@
       color: var(--dark-grey-color)
     }
     .personal-info{
-      grid-row-start: 1;
-      grid-row-end: 3;
       .personal-info-details{
         list-style: none;
         display: flex;
@@ -82,12 +80,6 @@
         }
       }
     }
-    .about-the-web-site{
-      overflow: auto;
-      p{
-        text-indent: 2rem;
-      }
-    }
     .personal-devices{
       .personal-devices-details{
         list-style: none;
@@ -98,7 +90,7 @@
         overflow-x: auto;
         flex: 1 1;
         .personal-device{
-          min-width: 220px;
+          min-width: 250px;
           aspect-ratio: 1;
           overflow: hidden;
           position: relative;
@@ -176,10 +168,14 @@
         }
       }
     }
+    .website-intro{
+      grid-column-start: 1;
+      grid-column-end: 3;
+    }
     @media screen and (max-width:800px) {
       width: 95%;
       grid-template-columns: minmax(0, 1fr);
-      grid-template-rows:minmax(0,1fr) auto auto auto;
+      grid-template-rows:minmax(0,1fr) minmax(0,1fr) auto auto;
       // display: flex;
       // flex-direction: column;
       position: relative;
@@ -190,6 +186,10 @@
         flex-direction: column;
       }
       .friends-link{
+        grid-column-start: auto;
+        grid-column-end: auto;
+      }
+      .website-intro{
         grid-column-start: auto;
         grid-column-end: auto;
       }

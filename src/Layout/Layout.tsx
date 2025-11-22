@@ -14,11 +14,11 @@ const menuItems: MenuItem[] = [
   },
   {
     name:'博客',
-    path:'/BlogPage',
+    path:'/BlogPage?index=0childIndex=0',
   },
   {
     name:'小项目',
-    path:'/TinyProjectsPage',
+    path:'/TinyProjectsPage?index=0childIndex=0',
   },
   {
     name:'关于',
@@ -65,7 +65,7 @@ const Layout = () => {
     for(let i = 0; i < menuItems.length; i++){
       // console.log(item.path,location.pathname, location.pathname.startsWith(item.path));
       if(menuItems[i].path === '/')continue;
-      if(location.pathname.startsWith(menuItems[i].path)){
+      if(location.pathname.startsWith(menuItems[i].path.split('?')[0])){
         setButtonBackgroundPosition(i);
         break;
       }
