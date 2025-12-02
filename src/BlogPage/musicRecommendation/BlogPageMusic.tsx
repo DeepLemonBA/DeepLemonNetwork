@@ -12,7 +12,7 @@ import OndemandVideoIcon from '@mui/icons-material/OndemandVideo';
 import HdrWeakIcon from '@mui/icons-material/HdrWeak';
 import HdrStrongIcon from '@mui/icons-material/HdrStrong';
 import BlogNote from '@/components/BlogNote/BlogNote'
-
+import setContentToLeftNavigationDataHook from '@/hooks/setContentToLeftNavigationData'
 const BlogPageMusic = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -25,7 +25,7 @@ const BlogPageMusic = () => {
 
   const [activeLyricLiIndex, setActiveLyricLiIndex] = useState<number>(-1);
   const [isLyricScrollFollowingVideo, setIsLyricScrollFollowingVideo ]= useState<boolean>(true);
-
+  
   function changeLyric(index: number){
     if(isLyricScrollFollowingVideo){
       if(
@@ -84,7 +84,7 @@ const BlogPageMusic = () => {
       setIsLyricScrollFollowingVideo(true);
     }
   }
-
+  setContentToLeftNavigationDataHook({index:3 ,childIndex:musicIndex},null);
   useEffect(() => {
     videoRef.current!.volume = 0.1; 
     if(musicList[musicIndex].lyric){
@@ -106,7 +106,7 @@ const BlogPageMusic = () => {
     return(
       <div className = 'blog-page-content'>
         <h2>{musicList[musicIndex].title}</h2>
-        <h4>中文标题：{musicList[musicIndex].subTitle}</h4>
+        <center><h4>中文标题：{musicList[musicIndex].subTitle}</h4></center>
         <video 
           ref={videoRef}
           src={`${backendAddress}/videoplay?bvid=${musicList[musicIndex].bvid}&cid=${musicList[musicIndex].cid}`}

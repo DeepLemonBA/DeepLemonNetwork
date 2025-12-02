@@ -5,6 +5,7 @@ import { useLocation } from "react-router-dom";
 import MenuIcon from '@mui/icons-material/Menu';
 import SunnyIcon from '@mui/icons-material/Sunny';
 import BedtimeIcon from '@mui/icons-material/Bedtime';
+import VerticalAlignTopIcon from '@mui/icons-material/VerticalAlignTop';
 
 
 const menuItems: MenuItem[] = [
@@ -97,7 +98,9 @@ const Layout = () => {
       mobileMenuWarpper.current!.classList.remove('active');
     }
   }
-
+  function backToTop(){
+    layoutMainbody.current!.scrollTop = 0;
+  }
   const mobileMenuWarpper = useRef<HTMLMenuElement>(null);
   const mobileMenu = useRef<HTMLUListElement>(null);
   const menuButtons = useRef<(HTMLButtonElement | null)[]>([]);
@@ -136,9 +139,12 @@ const Layout = () => {
                   )
                 })
               }
-            </menu>
-            <div className="theme-switch" onClick={toggleTheme}>
+            </menu>            
+            <div className="headr-bar-function-button" onClick={toggleTheme}>
               {theme === 'light' ? <BedtimeIcon/> : <SunnyIcon/>}
+            </div>
+            <div className="headr-bar-function-button" onClick={backToTop}>
+              <VerticalAlignTopIcon/>
             </div>
           </div>
           {/*移动端*/}

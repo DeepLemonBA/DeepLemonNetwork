@@ -4,12 +4,17 @@ import ImageShower from '@/components/ImageShower/ImageShower';
 import { useState } from 'react';
 import BlogNote from '@/components/BlogNote/BlogNote';
 import SameImagesList from '@/components/SameImagesList/SameImagesList';
-// import '@/BlogPage/BlogTable.scss'
+import setContentToLeftNavigationDataHook from '@/hooks/setContentToLeftNavigationData';
+
 const images = import.meta.glob('@/assets/MainPage/facesets/*.png');
 const imagesUrl = Object.values(images).map((item) => item.name)
+//博客内容：基于Stable Diffusion创作的香风智乃表情包
 const BlogPageContent2x0 = () => {
+  setContentToLeftNavigationDataHook({index: 2, childIndex:0});
+
   const [ isImageShow, setIsImageShow ] = useState<boolean>(false);
   const [ imageShowSrcIndex, setImageShowSrcIndex ] = useState<number>(-1);
+
   function handleImgClick(srcIndex: number){
     setIsImageShow(true);
     setImageShowSrcIndex(srcIndex);
@@ -18,7 +23,6 @@ const BlogPageContent2x0 = () => {
   return (
     <div className = 'blog-page-content'>
       <h2>基于Stable Diffusion创作的香风智乃表情包</h2>
-
       <p>自己使用Stable Diffusion绘制了香风智乃的表情包，效果如下，感觉还不错，使用的各类模型和软件具体如下：</p>
 
       <ul className = "blog-page-content-list">
@@ -34,8 +38,8 @@ const BlogPageContent2x0 = () => {
 
       <BlogNote title='Note'>这些表情包随便使用，但是最好注明出处，当然不注明也可以。</BlogNote>
       
-    {/* 
-      <table>
+    
+      {/* <table>
         <caption>
           角色色系
         </caption>
@@ -66,7 +70,7 @@ const BlogPageContent2x0 = () => {
       </table> */}
 
       <a target="_blank" className = 'blog-link' href='https://www.pixiv.net/artworks/130506412'>点此进入pixiv链接</a>
-      
+      <div>本页编辑日期: {}</div>
       {isImageShow && <ImageShower inputSrcIndex = {imageShowSrcIndex} srcArray = {imagesUrl} imgClose = {() => setIsImageShow(false)}/>}
     </div>
   )

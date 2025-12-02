@@ -49,8 +49,9 @@ header{
       display: flex;
       flex-direction: row;
       align-items: center;
-      gap: 20px;
-      .theme-switch{
+      gap: 15px;
+      // background-color: aqua;
+      .headr-bar-function-button{
         line-height: 100%;
         height: 100%;
         aspect-ratio: 1;
@@ -72,7 +73,7 @@ header{
         gap: 15px;
         position: relative;
         z-index: 0;
-        // background-color: aqua;
+        //background-color: aqua;
         button{
           color: var(--main-font-color);
           font-size: 0.9rem;

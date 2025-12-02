@@ -9,39 +9,32 @@ const leftContents = [
       {
         title: '首页',
         type: 'sub-title',
-        href: '/BlogPage?index=0childIndex=0'
+        href: '/BlogPage',
+        date: '2025-12-04'
       },
     ]
   },
   {
-    title: '旅游类',
+    title: '科技产品',
     type: 'main',
     children:[
       {
-        title: 'lorem',
+        title: 'MacBook Air M4使用体验',
         type: 'sub-title',
-        href: '/'
+        href: '/BlogPage/BlogPage1x0',
+        date: '2025-12-04'
       },
-      {
-        title: 'lorem',
-        type: 'sub-title',
-        href: '/'
-      },
-      {
-        title: 'lorem',
-        type: 'sub-title',
-        href: '/'
-      }
     ]
   },
   {
-    title: '动漫类',
+    title: '动漫相关',
     type: 'main',
     children:[
       {
         title: '基于Stable Diffusion创作的智乃表情包',
         type: 'sub-title',
-        href:'/BlogPage/BlogPage2x0?index=2&childIndex=0',
+        href:'/BlogPage/BlogPage2x0',
+        date: '2025-11-11'
       }
     ]
 
@@ -58,10 +51,14 @@ const BlogPage = () => {
     leftContents[3].children.push({
       title: item.title,
       type: 'sub-title',
-      href: `/BlogPage/BlogPageMusic?index=3&childIndex=${index}`
+      href: `/BlogPage/BlogPageMusic?index=3&childIndex=${index}`,
+      date: item.date
     });
   });
 
   return <ContentShowLayout leftContentsData={leftContents}></ContentShowLayout>
 } 
 export default BlogPage
+export {
+  leftContents
+}

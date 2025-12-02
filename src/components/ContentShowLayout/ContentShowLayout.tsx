@@ -1,13 +1,28 @@
 import '@/components/ContentShowLayout/ContentShowLayout.scss'
 import LeftNavigation from '@/components/LeftNavigation/LeftNavigation';
 import { Outlet } from 'react-router-dom';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useOutletContext } from 'react-router-dom';
 import type { LeftContent } from '@/components/LeftNavigation/LeftNavigation';
+import type { LayoutInfoType } from '@/Layout/Layout';
 type ContentShowLayoutPropType = {
   leftContentsData : LeftContent[];
 }
-const ContentShowLayout = (prop: ContentShowLayoutPropType) => {
+type NavigationOfContentItemType = {
+  title: string,
+  type: 'main' | 'sub' ,
+  element: HTMLElement,
+  children?: NavigationOfContentItemType[]
+}
+type ContentToLeftNavigationType = {
+  index: number,
+  childIndex: number,
+  navigationOfContent?: NavigationOfContentItemType[],
 
+}
+
+const ContentShowLayout = (prop: ContentShowLayoutPropType) => {
+  
   function resetBlogPageLayout(){
     if(windowPreviousWidth.current > 900 && document.documentElement.clientWidth <= 900){
       blogBody.current!.style.width = '100%'
@@ -23,10 +38,10 @@ const ContentShowLayout = (prop: ContentShowLayoutPropType) => {
     }
 
     if(document.documentElement.clientWidth - windowPreviousWidth.current > 0 || blogBody.current!.offsetWidth > blogBodyMinWidth.current){
-      blogBody.current!.style.width = (document.documentElement.clientWidth * 0.8 - blogSplitter.current!.offsetWidth - blogLeftNavigation.current!.offsetWidth) + 'px';
+      blogBody.current!.style.width = (document.documentElement.clientWidth * 0.8 - blogSplitterRef.current!.offsetWidth - blogLeftNavigation.current!.offsetWidth) + 'px';
     }else{
       blogBody.current!.style.width = '350px';
-      blogLeftNavigation.current!.style.width = (document.documentElement.clientWidth * 0.8 - blogSplitter.current!.offsetWidth - 350) + 'px'
+      blogLeftNavigation.current!.style.width = (document.documentElement.clientWidth * 0.8 - blogSplitterRef.current!.offsetWidth - 350) + 'px'
     }
     windowPreviousWidth.current = document.documentElement.clientWidth;
     return;
@@ -51,36 +66,51 @@ const ContentShowLayout = (prop: ContentShowLayoutPropType) => {
   useEffect(() => {
     // console.log(blogLeftNavigation.current);
     windowPreviousWidth.current = document.documentElement.clientWidth;
-    blogSplitter.current!.style.height = blogLeftNavigation.current!.offsetHeight + 'px';
+    blogSplitterRef.current!.style.height = blogLeftNavigation.current!.offsetHeight + 'px';
     window.addEventListener('resize', resetBlogPageLayout);
     return () => {
       window.removeEventListener('resize', resetBlogPageLayout);
     }
   },[])
 
+  const [contentToLeftNavigationData, setContentToLeftNavigationData] = useState<ContentToLeftNavigationType | null>(null);
   const blogLeftNavigation = useRef<HTMLElement>(null);
-  const blogSplitter = useRef<HTMLDivElement>(null);
+  const blogSplitterRef = useRef<HTMLDivElement>(null);
   const blogSplitterButton = useRef<HTMLDivElement>(null);
   const blogBody = useRef<HTMLDivElement>(null);
+  const blogPage = useRef<HTMLDivElement>(null);
+
+  const layoutMainbodyInfo = useOutletContext<LayoutInfoType>();
+
   const blogBodyMinWidth = useRef<number>(350);
   const windowPreviousWidth = useRef<number>(0);
 
   return (
-    <div className="blog-page">
-      <LeftNavigation leftContents={prop.leftContentsData} ref={blogLeftNavigation}/>
-      <div className='blog-splitter' ref={blogSplitter}>
+    <div className='blog-page' ref={blogPage}>
+      <LeftNavigation 
+        leftContents={prop.leftContentsData} 
+        ref={blogLeftNavigation}
+        contentToLeftNavigationData={contentToLeftNavigationData}
+        LayoutRef={layoutMainbodyInfo.LayoutMainBodyRef}
+        blogSplitterRef={blogSplitterRef}
+      />
+      <div className='blog-splitter' ref={blogSplitterRef}>
         <div 
           className='blog-splitter-button' 
           ref={blogSplitterButton}
           onDragStart={(e) => {e.preventDefault()}}
           onMouseDown={handleBlogSplitterButtonMoveEnter}
         >
-          </div>
+        </div>
       </div>
-      <div className="blog-body panel" ref = {blogBody}>
-        <Outlet/>
+      <div className='blog-body panel' ref = {blogBody}>
+        <Outlet context={setContentToLeftNavigationData}/>
       </div>
     </div>
   )
 } 
 export default ContentShowLayout;
+export type {
+  ContentToLeftNavigationType,
+  NavigationOfContentItemType,
+}

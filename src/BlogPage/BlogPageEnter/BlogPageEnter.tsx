@@ -1,7 +1,9 @@
 import '@/BlogPage/BlogPageContent.scss'
 import '@/BlogPage/BlogPageEnter/BlogPageEnter.scss'
 import testImg from '@/assets/MainPage/facesets/Chino2_00373_.png'
+import setContentToLeftNavigationDataHook from '@/hooks/setContentToLeftNavigationData'
 const BlogPageEnter = () => {
+  setContentToLeftNavigationDataHook({index:0 ,childIndex:0});
   return(
     <div className='blog-page-content' style={{maxWidth:'100%'}}>
       <h1 style={{alignSelf:'flex-start'}}>「深柠网络」博客首页</h1>
