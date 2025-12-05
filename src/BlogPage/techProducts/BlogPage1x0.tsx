@@ -2,7 +2,6 @@ import '@/BlogPage/BlogPageContent.scss'
 import { leftContents } from '../BlogPage';
 import PageInfo from '@/components/PageInfo/PageInfo';
 import setContentToLeftNavigationDataHook from '@/hooks/setContentToLeftNavigationData';
-import type { NavigationOfContentItemType } from '@/components/ContentShowLayout/ContentShowLayout';
 import { Swiper,SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination } from 'swiper/modules';
 //@ts-ignore
@@ -13,7 +12,6 @@ const images = import.meta.glob('@/assets/BlogPage/BlogPage1x0/*.png');
 const imagesUrl = Object.values(images).map((item) => item.name)
 
 //博客内容：MacBook Air M4使用体验
-const navigationOfContent: NavigationOfContentItemType[] = [];
 const BlogPageContent1x0 = () => {
   const blogPageContentRef = useRef<HTMLDivElement>(null);
   setContentToLeftNavigationDataHook({index:1, childIndex:0},blogPageContentRef);

@@ -8,10 +8,13 @@ import About from "@/About/about";
 import NotFound from "@/NotFound/NotFound";
 
 import BlogPageContent1x0 from "@/BlogPage/techProducts/BlogPage1x0";
+import BlogPageContent1x1 from "@/BlogPage/techProducts/BlogPage1x1";
 import BlogPageContent2x0 from "@/BlogPage/animate/BlogPage2x0";
-
+import BlogPageContent2x1 from "@/BlogPage/animate/BlogPage2x1";
 
 import BlogPageMusic from "@/BlogPage/musicRecommendation/BlogPageMusic";
+
+import TinyProjectsHomePage from "@/TinyProjectsPage/TinyProjectsHomePage/TinyProjectsHomePage";
 const router = createBrowserRouter([
   {
     path: '/',
@@ -32,10 +35,18 @@ const router = createBrowserRouter([
           {
             path:'/BlogPage/BlogPage1x0',
             element: <BlogPageContent1x0/>
-          },         
+          },
+          {
+            path:'/BlogPage/BlogPage1x1',
+            element: <BlogPageContent1x1/> 
+          }, 
           {
             path:'/BlogPage/BlogPage2x0',
             element: <BlogPageContent2x0/>
+          },
+          {
+            path:'/BlogPage/BlogPage2x1',
+            element:<BlogPageContent2x1/>
           },
           {
             path:'/BlogPage/BlogPageMusic',
@@ -45,7 +56,13 @@ const router = createBrowserRouter([
       },
       {
         path: '/TinyProjectsPage',
-        element: <TinyProjectsPage/>
+        element: <TinyProjectsPage/>,
+        children: [
+          {
+            path:'/TinyProjectsPage',
+            element: <TinyProjectsHomePage/>
+          },
+        ]
       },
       {
         path: '/About',

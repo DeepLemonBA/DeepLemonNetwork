@@ -18,7 +18,7 @@ h3{
     display: flex;
     gap: 15px;
     background-color: var(--grey-color);
-    height: 125px;
+    height: auto-fit;
     border-radius: 20px;
     overflow: hidden;
     transition: all 0.3s ease;
@@ -33,6 +33,7 @@ h3{
     }
     .info{
       // background-color: aqua;
+      margin: 0px 5px;
       width: 100%;
       padding-right: 5px;
       display: flex;

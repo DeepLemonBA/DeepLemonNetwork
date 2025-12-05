@@ -208,7 +208,6 @@ const LeftNavigation = (prop: LeftNavigationProp) => {
     navSubTitleHeightMobile.current = ((tempUl as HTMLElement).querySelector(".normalLi")! as HTMLElement).offsetHeight;
     // console.log("mobile",navTitleHeightMobile.current, navTitleHeightMobile.current);
     (tempUl as HTMLElement).remove();
-
     resetLeftNavigationLayout();
     window.addEventListener('resize', resetLeftNavigationLayout);
 
@@ -227,6 +226,8 @@ const LeftNavigation = (prop: LeftNavigationProp) => {
           prop.blogSplitterRef.current!.addEventListener('mousemove',handleLayoutMainbodyScroll);
         }
         setNavFunctionIndex(1);
+      }else{
+        setNavFunctionIndex(0);
       }
       setNavActiveItem([prop.contentToLeftNavigationData.index, prop.contentToLeftNavigationData.childIndex]);
     }
@@ -245,8 +246,8 @@ const LeftNavigation = (prop: LeftNavigationProp) => {
   return(
     <nav className="blog-nav panel" ref = {prop.ref ? prop.ref : null}>
       <div className='function-title'>
-        {navFuncitonIndex === 0 && <>博客导航</>}
-        {navFuncitonIndex === 1 && <>文章内容</>}
+        {navFuncitonIndex === 0 && <>导航</>}
+        {navFuncitonIndex === 1 && <>本页内容</>}
       </div>
       <div className='nav-container' style={navFuncitonIndex === 0 ? {display:'block'} :{display:'none'}} ref = {navContainerRef}>
         {prop.leftContents.map((item, index) => {

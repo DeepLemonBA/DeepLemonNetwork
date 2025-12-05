@@ -1,13 +1,11 @@
 ﻿import { Outlet, useNavigate } from "react-router-dom"
 import '@/Layout/Layout.scss'
 import { useEffect, useRef, useState } from "react";
-import { useLocation } from "react-router-dom";
 import MenuIcon from '@mui/icons-material/Menu';
 import SunnyIcon from '@mui/icons-material/Sunny';
 import BedtimeIcon from '@mui/icons-material/Bedtime';
 import VerticalAlignTopIcon from '@mui/icons-material/VerticalAlignTop';
-
-
+import { useLocation } from "react-router-dom";
 const menuItems: MenuItem[] = [
   {
     name:'首页',
@@ -37,6 +35,7 @@ type LayoutInfoType = {
 }
 const Layout = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const [ currentLocationIndex, setCurrentLocationIndex ] = useState<number>(0);
   const isPathEffective = useRef<boolean>(false);
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
@@ -44,6 +43,7 @@ const Layout = () => {
     if(currentTheme === 'dark') {return 'dark'}
     else {return 'light'}
   });
+  
   //调整主题
   function toggleTheme(){
     setTheme(prev => prev === 'light' ? 'dark' : 'light');
@@ -68,6 +68,7 @@ const Layout = () => {
       if(menuItems[i].path === '/')continue;
       if(location.pathname.startsWith(menuItems[i].path.split('?')[0])){
         setButtonBackgroundPosition(i);
+        buttonBackground.current!.style.opacity = '1';
         break;
       }
     }
@@ -75,10 +76,11 @@ const Layout = () => {
     //最后再判断首页
     if(location.pathname === '/'){
       setButtonBackgroundPosition(0);
+      buttonBackground.current!.style.opacity = '1';
     }
 
     if(!isPathEffective.current)buttonBackground.current!.style.opacity = '0';
-  },[currentLocationIndex])
+  },[currentLocationIndex,location.pathname])
 
   //也用于scroll和resize事件
   function handleMenuClick(item:MenuItem, index:number){

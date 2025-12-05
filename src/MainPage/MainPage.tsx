@@ -141,6 +141,8 @@ const MainPage = () => {
     if(currentScrollTop - windowHeightWithoutMenuBar < 0 ){
       return;
     }
+
+    //通过绝对滚动距离计算相对滚动距离
     const currentRatio = (currentScrollTop - windowHeightWithoutMenuBar) / (mainPagePart2HeightRatio * windowHeightWithoutMenuBar) * (mainPagePart2HeightRatio / (mainPagePart2HeightRatio - 1));
 
     const imageNumberInOneLine = 7; //一行有多少图片

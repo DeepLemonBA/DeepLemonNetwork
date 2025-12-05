@@ -11,6 +11,7 @@ const leftContents = [
         type: 'sub-title',
         href: '/BlogPage',
         date: '2025-12-04'
+        
       },
     ]
   },
@@ -22,8 +23,14 @@ const leftContents = [
         title: 'MacBook Air M4使用体验',
         type: 'sub-title',
         href: '/BlogPage/BlogPage1x0',
-        date: '2025-12-04'
+        date: '2025-12-01'
       },
+      {
+        title: 'iPhone 17使用体验',
+        type: 'sub-title',
+        href: '/BlogPage/BlogPage1x1',
+        date: '2025-12-05',
+      }
     ]
   },
   {
@@ -35,6 +42,12 @@ const leftContents = [
         type: 'sub-title',
         href:'/BlogPage/BlogPage2x0',
         date: '2025-11-11'
+      },
+      {
+        title: '2025年12月4日智乃生日庆贺',
+        type: 'sub-title',
+        href:'/BlogPage/BlogPage2x1',
+        date: '2025-12-05'
       }
     ]
 

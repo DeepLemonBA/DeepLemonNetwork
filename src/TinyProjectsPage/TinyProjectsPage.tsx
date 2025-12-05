@@ -7,7 +7,8 @@ const leftContents = [
       {
         title: '首页',
         type: 'sub-title',
-        href: '/TinyProjectsPage?index=0childIndex=0'
+        href: '/TinyProjectsPage',
+        date: ''
       },
     ]
   },

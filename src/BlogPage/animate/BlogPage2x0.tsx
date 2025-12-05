@@ -10,7 +10,7 @@ const images = import.meta.glob('@/assets/MainPage/facesets/*.png');
 const imagesUrl = Object.values(images).map((item) => item.name)
 //博客内容：基于Stable Diffusion创作的香风智乃表情包
 const BlogPageContent2x0 = () => {
-  setContentToLeftNavigationDataHook({index: 2, childIndex:0});
+  setContentToLeftNavigationDataHook({index: 2, childIndex:0},null);
 
   const [ isImageShow, setIsImageShow ] = useState<boolean>(false);
   const [ imageShowSrcIndex, setImageShowSrcIndex ] = useState<number>(-1);
@@ -70,7 +70,6 @@ const BlogPageContent2x0 = () => {
       </table> */}
 
       <a target="_blank" className = 'blog-link' href='https://www.pixiv.net/artworks/130506412'>点此进入pixiv链接</a>
-      <div>本页编辑日期: {}</div>
       {isImageShow && <ImageShower inputSrcIndex = {imageShowSrcIndex} srcArray = {imagesUrl} imgClose = {() => setIsImageShow(false)}/>}
     </div>
   )
