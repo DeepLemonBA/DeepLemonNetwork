@@ -1,6 +1,6 @@
 ﻿import { useEffect, useRef, useState } from 'react'
 import './MainPage.scss'
-import { useOutletContext } from 'react-router-dom'
+import { useNavigate, useOutletContext } from 'react-router-dom'
 import type { LayoutInfoType } from '@/Layout/Layout'  
 import LocationOnIcon from '@mui/icons-material/LocationOn';
 // import twitterLogo from '@/assets/MainPage/pixiv-logo.png'
@@ -32,7 +32,7 @@ import tripImg7 from '@/assets/MainPage/tripimgsets/img7.png'
 import tripImg8 from '@/assets/MainPage/tripimgsets/img8.png'
 
 const MainPage = () => {
-  
+  const navigate = useNavigate();
   const mainContentWords = useRef<Array<string>>(Array.from(`深柠的个人站\n技术心得\n日常生活\n......`));
 
   const [ mainContent, setMainContent ] = useState<string>(''); 
@@ -191,7 +191,7 @@ const MainPage = () => {
   //实现MainPage3轮播图--结束
 
   function handleClickFacesetsForMoreButton(){
-    console.log(LayoutInfo.LayoutMainBodyRef.current!.scrollTop);
+    navigate('/BlogPage/BlogPage2x0');
   }
 
   return (
@@ -271,6 +271,7 @@ const MainPage = () => {
               尝试走遍世界<br/>
               广州、上海、西安、东京<br/>
               ......
+            <div className='content-caution'>注意：以上景点暂时没有对应页面，仅供展示</div>
           </div>
         </div>
       </div>

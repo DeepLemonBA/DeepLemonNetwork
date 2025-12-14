@@ -32,6 +32,7 @@ type MenuItem = {
 }
 type LayoutInfoType = {
   LayoutMainBodyRef: React.RefObject<HTMLDivElement | null>
+  theme: 'light' | 'dark'
 }
 const Layout = () => {
   const navigate = useNavigate();
@@ -80,6 +81,7 @@ const Layout = () => {
     }
 
     if(!isPathEffective.current)buttonBackground.current!.style.opacity = '0';
+    backToTop();
   },[currentLocationIndex,location.pathname])
 
   //也用于scroll和resize事件
@@ -112,6 +114,7 @@ const Layout = () => {
   
   const LayoutInfo: LayoutInfoType = {
     LayoutMainBodyRef: layoutMainbody,
+    theme
   }
  
   return (

@@ -4,9 +4,11 @@ import './Amap.scss'
 type AmapPropType = {
   name: string,
   position: [number,number],
+  description?: string,
 }
 export default function Amap(prop:AmapPropType) {
   const map  = useRef<null | AMap.Map>(null);
+  const amapContainerRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     window._AMapSecurityConfig = {
       securityJsCode: "1b179584d74dd4bfd0afa3549bc2656d",
@@ -17,10 +19,10 @@ export default function Amap(prop:AmapPropType) {
       plugins: ["AMap.Scale","AMap.HawkEye"], //需要使用的的插件列表，如比例尺'AMap.Scale'，支持添加多个如：['...','...']
     })
       .then((AMap) => {
-        map.current = new AMap.Map("amap-container", {
+        map.current = new AMap.Map(amapContainerRef.current, {
           // 设置地图容器id
           viewMode: "2D", // 是否为3D地图模式
-          zoom: 14, // 初始化地图级别
+          zoom: 16, // 初始化地图级别
           center: prop.position, // 初始化地图中心点位置
         });
 
@@ -47,11 +49,15 @@ export default function Amap(prop:AmapPropType) {
   return (
     <div className="amap">
       <div
+        ref={amapContainerRef}
         id="amap-container"
         className="container"
         style={{ height: "800px" }}
       ></div>
-      <div className="amap-description">地点：{prop.name}</div>
+      <div className="amap-description">
+        地点：{prop.name}
+        {prop.description && <><br/>描述：{prop.description}</>}
+      </div>
     </div>
   );
 }

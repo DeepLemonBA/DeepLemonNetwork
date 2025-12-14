@@ -11,6 +11,7 @@ import BlogPageContent1x0 from "@/BlogPage/techProducts/BlogPage1x0";
 import BlogPageContent1x1 from "@/BlogPage/techProducts/BlogPage1x1";
 import BlogPageContent2x0 from "@/BlogPage/animate/BlogPage2x0";
 import BlogPageContent2x1 from "@/BlogPage/animate/BlogPage2x1";
+import BlogPageContent4x0 from "@/BlogPage/life/BlogPage4x0";
 
 import BlogPageMusic from "@/BlogPage/musicRecommendation/BlogPageMusic";
 
@@ -51,7 +52,11 @@ const router = createBrowserRouter([
           {
             path:'/BlogPage/BlogPageMusic',
             element: <BlogPageMusic/>
-          }
+          },
+          {
+            path:'/BlogPage/BlogPage4x0',
+            element:<BlogPageContent4x0/>
+          },
         ]
       },
       {

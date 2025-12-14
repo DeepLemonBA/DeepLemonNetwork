@@ -56,7 +56,19 @@ const leftContents = [
     title: '音乐推荐',
     type: 'main',
     children:[]
-  }
+  },
+  {
+    title:'生活相关',
+    type:'main',
+    children:[
+      {
+        title:'无锡市烤肉 & 火锅店推荐 #1',
+        type:'sub-title',
+        href:'/BlogPage/BlogPage4x0',
+        date:'2025-12-07',
+      }
+    ]
+  }  
 ] 
 const BlogPage = () => {
   musicList.forEach((item, index)=>{

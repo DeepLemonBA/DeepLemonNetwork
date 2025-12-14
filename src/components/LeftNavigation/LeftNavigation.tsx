@@ -1,7 +1,7 @@
 ﻿import '@/components/LeftNavigation/LeftNavigation.scss'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import { useRef, useEffect, useState, useContext } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useRef, useEffect, useState } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import type { ContentToLeftNavigationType } from '../ContentShowLayout/ContentShowLayout';
 import type { NavigationOfContentItemType } from '../ContentShowLayout/ContentShowLayout';
 type LeftContentsChildren = {
@@ -26,6 +26,7 @@ type LeftNavigationProp = {
 type navActiveItem = [number, number];
 const LeftNavigation = (prop: LeftNavigationProp) => {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const navTitleHeightPC = useRef<number>(0);
   const navTitleHeightMobile = useRef<number>(0);
@@ -241,7 +242,7 @@ const LeftNavigation = (prop: LeftNavigationProp) => {
         }
       }
     }
-  }, [prop.contentToLeftNavigationData])
+  }, [prop.contentToLeftNavigationData,location.pathname])
 
   return(
     <nav className="blog-nav panel" ref = {prop.ref ? prop.ref : null}>

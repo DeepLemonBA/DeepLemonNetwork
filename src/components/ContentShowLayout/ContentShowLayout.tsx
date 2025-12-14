@@ -72,7 +72,7 @@ const ContentShowLayout = (prop: ContentShowLayoutPropType) => {
       window.removeEventListener('resize', resetBlogPageLayout);
     }
   },[])
-
+  useEffect(() => {},[])
   const [contentToLeftNavigationData, setContentToLeftNavigationData] = useState<ContentToLeftNavigationType | null>(null);
   const blogLeftNavigation = useRef<HTMLElement>(null);
   const blogSplitterRef = useRef<HTMLDivElement>(null);

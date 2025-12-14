@@ -1,4 +1,6 @@
-﻿import { useState } from 'react';
+﻿import { useEffect, useState } from 'react';
+import { useOutletContext } from 'react-router-dom';
+import type { LayoutInfoType } from '@/Layout/Layout.tsx';
 
 import '@/About/about.scss'
 import '@/BlogPage/BlogPageContent.scss'
@@ -27,10 +29,14 @@ const About = () => {
 
   const [isImageShowerClose, setIsImageShowerClose] = useState<Boolean>(true);
   const [imageShowerArray, setImageShowerArray] = useState<Array<string>>([]);
+  const layoutMainbodyInfo = useOutletContext<LayoutInfoType>();
   function handleImgaeShow(srcArray: Array<string>){
     setIsImageShowerClose(false);
     setImageShowerArray(srcArray);
   }
+  useEffect(()=>{
+    console.log("关于页面->主题改变了");
+  },[document.documentElement.dataset.theme])
   return (
     <div className='About'>
       <div className='panel personal-info'>
@@ -43,7 +49,7 @@ const About = () => {
                 {...(item.link && item.linkType === 'img' ? {onClick: () => handleImgaeShow([item.link])} : {})}
                 className='personal-info-item'>
                 <div className='personal-info-icon'>
-                  <img src={item.platformIconImgSrc}/>
+                  <img src={layoutMainbodyInfo.theme === 'dark' && item.platformIconImgSrcDark ? item.platformIconImgSrcDark : item.platformIconImgSrc}/> 
                   <span>{item.platformName}</span>
                 </div>
                 <div className='personal-info-content'>
@@ -85,7 +91,7 @@ const About = () => {
                         return(<>{childItem}</>);
                       }
                     })}
-                    <center><a className='blog-link' href={item.deviceLink}>详情页</a></center>
+                    {item.deviceLink && <center><a className='blog-link' href={item.deviceLink}>详情页</a></center>}
                   </div>
                 </div>
               </li>
