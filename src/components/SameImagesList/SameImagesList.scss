@@ -21,3 +21,10 @@
     transform: scale(1.05);
   }
 }
+
+/* 图片较多时先展示一部分，点击后再继续渲染，避免首屏同时下载几十张图 */
+.same-images-list-more{
+  display: flex;
+  justify-content: center;
+  margin-top: 15px;
+}

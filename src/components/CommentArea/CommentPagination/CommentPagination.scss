@@ -1,0 +1,97 @@
+.comment-pagination{
+  //底部正中心
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 4px;
+  margin: 20px auto 5px auto;
+  max-width: 100%;
+  //上一页 / 下一页
+  .page-arrow{
+    flex-shrink: 0;
+    height: 2rem;
+    min-width: 2.2rem;
+
+    padding: 0px 10px;
+    border-radius: 10px;
+    color: var(--button-font-color);
+    background-color: var(--primary-color);
+    transition: all 0.3s ease;
+    &:hover{
+      background-color: var(--primary-color-hover);
+    }
+    &.Mui-disabled{
+      color: var(--main-font-color);
+      background-color: var(--dark-grey-color);
+      cursor: not-allowed;
+    }
+    .page-arrow-text{
+      font-size: 0.85rem;
+      white-space: nowrap;
+      &.left{
+        padding-right: 10px;
+      }
+      &.right{
+        padding-left: 10px;
+      }
+      
+    }
+  }
+  //页码按钮
+  .page-button{
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.4rem;
+    min-width: 2.4rem;
+    height: 2rem;
+    padding: 0px;
+    margin: 0px;
+    border-radius: 10px;
+    font-weight: normal;
+    background-color: var(--grey-color);
+    color: var(--main-font-color);
+    &:hover{
+      background-color: var(--dark-grey-color);
+    }
+    &.active{
+      background-color: var(--primary-color);
+      color: var(--button-font-color);
+      font-weight: bold;
+      &:hover{
+        background-color: var(--primary-color-hover);
+      }
+    }
+  }
+  .page-ellipsis{
+    flex-shrink: 0;
+    width: 1.6rem;
+    min-width: 1.6rem;
+    text-align: center;
+    color: var(--font-color-active);
+    user-select: none;
+  }
+  //移动端：只保留翻页箭头和页码，缩小尺寸
+  @media screen and (max-width: 900px) {
+    gap: 3px;
+    .page-arrow{
+      min-width: 2rem;
+      padding: 0px 2px;
+      .page-arrow-text{
+        display: none;
+      }
+    }
+    .page-button{
+      width: 2rem;
+      min-width: 2rem;
+      font-size: 0.85rem;
+    }
+    .page-ellipsis{
+      width: 1.2rem;
+      min-width: 1.2rem;
+    }
+
+  }
+}

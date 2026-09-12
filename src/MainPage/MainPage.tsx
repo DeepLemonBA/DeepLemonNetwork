@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './MainPage.scss'
 import { useNavigate, useOutletContext } from 'react-router-dom'
 import type { LayoutInfoType } from '@/Layout/Layout'  
@@ -7,29 +7,29 @@ import LocationOnIcon from '@mui/icons-material/LocationOn';
 // import pixivLogo from '@/assets/MainPage/socialAPPLogo/pixiv-logo.png'
 
 
-import ChinoFaceExpression1 from '@/assets/MainPage/facesets/Chino2_00373_.png'
-import ChinoFaceExpression2 from '@/assets/MainPage/facesets/Chino2_00375_.png'
-import ChinoFaceExpression3 from '@/assets/MainPage/facesets/Chino2_00377_.png'
-import ChinoFaceExpression4 from '@/assets/MainPage/facesets/Chino2_00378_.png'
-import ChinoFaceExpression5 from '@/assets/MainPage/facesets/Chino2_00379_.png'
-import ChinoFaceExpression6 from '@/assets/MainPage/facesets/Chino2_00380_.png'
-import ChinoFaceExpression7 from '@/assets/MainPage/facesets/Chino2_00381_.png'
-import ChinoFaceExpression8 from '@/assets/MainPage/facesets/Chino2_00382_.png'
-import ChinoFaceExpression9 from '@/assets/MainPage/facesets/Chino2_00383_.png'
-import ChinoFaceExpression10 from '@/assets/MainPage/facesets/Chino2_00384_.png'
-import ChinoFaceExpression11 from '@/assets/MainPage/facesets/Chino2_00385_.png'
-import ChinoFaceExpression12 from '@/assets/MainPage/facesets/Chino2_00386_.png'
-import ChinoFaceExpression13 from '@/assets/MainPage/facesets/Chino2_00387_.png'
-import ChinoFaceExpression14 from '@/assets/MainPage/facesets/Chino2_00388_.png'
+import ChinoFaceExpression1 from '@/assets/MainPage/facesets/Chino2_00373_.webp'
+import ChinoFaceExpression2 from '@/assets/MainPage/facesets/Chino2_00375_.webp'
+import ChinoFaceExpression3 from '@/assets/MainPage/facesets/Chino2_00377_.webp'
+import ChinoFaceExpression4 from '@/assets/MainPage/facesets/Chino2_00378_.webp'
+import ChinoFaceExpression5 from '@/assets/MainPage/facesets/Chino2_00379_.webp'
+import ChinoFaceExpression6 from '@/assets/MainPage/facesets/Chino2_00380_.webp'
+import ChinoFaceExpression7 from '@/assets/MainPage/facesets/Chino2_00381_.webp'
+import ChinoFaceExpression8 from '@/assets/MainPage/facesets/Chino2_00382_.webp'
+import ChinoFaceExpression9 from '@/assets/MainPage/facesets/Chino2_00383_.webp'
+import ChinoFaceExpression10 from '@/assets/MainPage/facesets/Chino2_00384_.webp'
+import ChinoFaceExpression11 from '@/assets/MainPage/facesets/Chino2_00385_.webp'
+import ChinoFaceExpression12 from '@/assets/MainPage/facesets/Chino2_00386_.webp'
+import ChinoFaceExpression13 from '@/assets/MainPage/facesets/Chino2_00387_.webp'
+import ChinoFaceExpression14 from '@/assets/MainPage/facesets/Chino2_00388_.webp'
 
-import tripImg1 from '@/assets/MainPage/tripimgsets/img1.png'
-import tripImg2 from '@/assets/MainPage/tripimgsets/img2.png'
-import tripImg3 from '@/assets/MainPage/tripimgsets/img3.png'
-import tripImg4 from '@/assets/MainPage/tripimgsets/img4.png'
-import tripImg5 from '@/assets/MainPage/tripimgsets/img5.png'
-import tripImg6 from '@/assets/MainPage/tripimgsets/img6.png'
-import tripImg7 from '@/assets/MainPage/tripimgsets/img7.png'
-import tripImg8 from '@/assets/MainPage/tripimgsets/img8.png'
+import tripImg1 from '@/assets/MainPage/tripimgsets/img1.webp'
+import tripImg2 from '@/assets/MainPage/tripimgsets/img2.webp'
+import tripImg3 from '@/assets/MainPage/tripimgsets/img3.webp'
+import tripImg4 from '@/assets/MainPage/tripimgsets/img4.webp'
+import tripImg5 from '@/assets/MainPage/tripimgsets/img5.webp'
+import tripImg6 from '@/assets/MainPage/tripimgsets/img6.webp'
+import tripImg7 from '@/assets/MainPage/tripimgsets/img7.webp'
+import tripImg8 from '@/assets/MainPage/tripimgsets/img8.webp'
 
 const MainPage = () => {
   const navigate = useNavigate();
@@ -212,14 +212,14 @@ const MainPage = () => {
             <ul className = 'facesets-list-1'>
               {imagesArr1.current.map((item, index)=>{
                 return(
-                  <li key={index}><img src={item} ref={(el) => { if(el) imgListElementsArr.current[index] = el }}></img></li>
+                  <li key={index}><img src={item} decoding='async' ref={(el) => { if(el) imgListElementsArr.current[index] = el }}></img></li>
                 );
               })}
             </ul>
             <ul className = 'facesets-list-2'>
               {imagesArr2.current.map((item, index)=>{
                 return(
-                  <li key={index}><img src={item} ref={(el) => { if(el) imgListElementsArr.current[index + 7] = el }}></img></li>
+                  <li key={index}><img src={item} decoding='async' ref={(el) => { if(el) imgListElementsArr.current[index + 7] = el }}></img></li>
                 );
               })}
             </ul>
@@ -238,7 +238,7 @@ const MainPage = () => {
               {imagesArr3.current.map((item,index)=>{
                 return (
                 <li>
-                  <img src={item} onMouseOver={handleTripImgMouseOver} onMouseOut={handleTripImgMouseOut}></img>
+                  <img src={item} alt='旅行照片' loading='lazy' decoding='async' onMouseOver={handleTripImgMouseOver} onMouseOut={handleTripImgMouseOut}></img>
                   <div className='trip-image-info'>
                     <LocationOnIcon className='icon'/><span>{imagesDiscriptionArr3.current[index]}</span>
                   </div>
@@ -248,7 +248,7 @@ const MainPage = () => {
                 if(index === 0){
                   return (
                     <li ref={tripImageLIFirstInArray2}>
-                      <img src={item} onMouseOver={handleTripImgMouseOver} onMouseOut={handleTripImgMouseOut}></img>
+                      <img src={item} alt='旅行照片' loading='lazy' decoding='async' onMouseOver={handleTripImgMouseOver} onMouseOut={handleTripImgMouseOut}></img>
                       <div className='trip-image-info'>
                         <LocationOnIcon className='icon'/><span>{imagesDiscriptionArr3.current[index]}</span>
                       </div>
@@ -257,7 +257,7 @@ const MainPage = () => {
                 }else{
                   return (
                     <li> 
-                      <img src={item} onMouseOver={handleTripImgMouseOver} onMouseOut={handleTripImgMouseOut}></img>
+                      <img src={item} alt='旅行照片' loading='lazy' decoding='async' onMouseOver={handleTripImgMouseOver} onMouseOut={handleTripImgMouseOut}></img>
                         <div className='trip-image-info'>
                         <LocationOnIcon className='icon'/><span>{imagesDiscriptionArr3.current[index]}</span>
                       </div>

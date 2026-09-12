@@ -1,10 +1,10 @@
-﻿$primary-color: #0099cc;
+$primary-color: #0099cc;
 $primary-color-hover: #016e92;
 $secondary-color: #000000;
 .MainPage-Part1{
   width: 100vw;
   height: calc(100vh - 55px);
-  background-image: url('../assets/MainPage/img1.png');
+  background-image: url('../assets/MainPage/img1.webp');
   background-size: cover;
   display: flex;
   flex-flow: row-reverse;
@@ -184,7 +184,7 @@ $secondary-color: #000000;
   }
 }
 .MainPage-Part3{
-  background-image: url('../assets/MainPage/img2.png');
+  background-image: url('../assets/MainPage/img2.webp');
   background-size: cover;
   height: calc(100vh - 55px);
   .MainPage-Part3-Cover{

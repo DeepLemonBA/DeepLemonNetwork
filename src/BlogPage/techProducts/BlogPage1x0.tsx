@@ -1,4 +1,7 @@
 import '@/BlogPage/BlogPageContent.scss'
+import LazyImage from '@/components/LazyImage/LazyImage';
+import { getThumbnailUrls } from '@/utils/imageSource';
+import type { ImageModule } from '@/utils/imageSource';
 import { leftContents } from '../BlogPage';
 import PageInfo from '@/components/PageInfo/PageInfo';
 import setContentToLeftNavigationDataHook from '@/hooks/setContentToLeftNavigationData';
@@ -8,8 +11,8 @@ import { Navigation, Pagination } from 'swiper/modules';
 import 'swiper/css/bundle'
 import BlogNote from '@/components/BlogNote/BlogNote';
 import { useRef } from 'react';
-const images = import.meta.glob('@/assets/BlogPage/BlogPage1x0/*.png');
-const imagesUrl = Object.values(images).map((item) => item.name)
+const images = import.meta.glob<ImageModule>('@/assets/BlogPage/BlogPage1x0/*.webp', { eager: true });
+const imagesUrl = getThumbnailUrls(images);
 
 //博客内容：MacBook Air M4使用体验
 const BlogPageContent1x0 = () => {
@@ -28,7 +31,7 @@ const BlogPageContent1x0 = () => {
       <p>直到2025年，我开始学习前端开发，需要大量写代码，而我看到很多前端coder都使用Mac作为开发工具，这让我“想有一台Mac”的想法变得合理起来，并且最重要的是，在2025年，我发现MacBook Air M2 13英寸 24+512在部分地区叠加国补只要5000出头，MacBook Air M4 13英寸 16+512在部分地区叠加国补只要6000出头，我一想：10000的MacBook Air是奢侈品，6000块钱可以说是白送啊！只可惜当时没有江苏的国补，看着其他地区能用低1000的价格入手，心理很不平衡，瞬间没啥购物欲望了。当时我差点放弃购买计划了。（PS：甚至当时想过去杭州旅游一趟顺带买MacBook，因为当时浙江是有国补的）</p>
       <p>突然，在一天早上，我在小红书发现江苏突然上线了国补，我看了看只有M4款的MacBook有国补，但16+512款的只需要6000出头就能买回家；而M2 24+512款的在江苏不享受国补。我当时也没多想，只想到M4还更加新一点，就直接下单M4 16+512款的13寸MacBook了。那一天正好是双十一前一天，我第一次感受到自己面对一款几千块钱的电子大件可以毫不犹豫出手，因为太激动第一次还买错了，然后退款重买。</p>
       <div className='common-image'>
-        <img src={imagesUrl[0]}/>
+        <LazyImage src={imagesUrl[0]} alt='图1'/>
         <div className='common-image-description'>图1.1 江苏国补时MacBook Air M4的售价</div>
       </div>
       <p>你可能会想问：那Mac Mini呢？其实Mac Mini只是改变了我对苹果电脑的态度，不再认为苹果电脑是高攀不起的奢侈品，但是我着实想不到为什么我需要一台不方便移动的电脑，而且我的确是想着买一台更轻便的电脑到处带着（比如上课和去第三空间改善心情），所以我对Mac Mini更多是觉得“真香，但是这跟我有什么关系？”</p>
@@ -37,7 +40,7 @@ const BlogPageContent1x0 = () => {
       <h4 className='h4title'>2.1 初步感受</h4>
       <p>买回来第一感受就是很轻薄，通过官网查阅参数可知，实机重量是1.24kg，但是我一直以为不到1kg，因为实在是太轻薄了。然后比较意外的是居然还有指纹识别，就在键盘的左上角，这个算是意外之喜。</p>
       <div className='common-image'>
-        <img src={imagesUrl[1]}/>
+        <LazyImage src={imagesUrl[1]} alt='图2'/>
         <div className='common-image-description'>图2.1 新买回来的MacBook Air</div>
       </div>
       <div className='swiper-image'>
@@ -52,7 +55,7 @@ const BlogPageContent1x0 = () => {
         >
           {imagesUrl.map((_,index)=>{
             if((index >= 2 && index <= 4) || (index >= 14 && index <= 19)){
-              return <SwiperSlide><div className="swiper-element"><img src={imagesUrl[index]}/></div></SwiperSlide>
+              return <SwiperSlide><div className="swiper-element"><LazyImage src={imagesUrl[index]} alt='图3'/></div></SwiperSlide>
             }
           })}
         </Swiper>
@@ -79,7 +82,7 @@ const BlogPageContent1x0 = () => {
         <span className='in-page'>说起MacBook Air大胆采用了无风扇设计，我这边使用一个月的结论是，你完全不用担心他的散热，至少在我的应用场景下，我从来没有感受到MacBook Air散热带来的问题，比如性能下降，键盘烫手等，毕竟这玩意标配的电源适配器仅有35w，实际使用时的功率有时只有几瓦，如果你需要极高性能的应用场景，比如极其复杂的视频剪辑，那么请选购他的姐妹产品MacBook Pro或者是其他电脑，MacBook Air并不是为了这样的场景而设计的，你也不应该指望一个极致轻薄的轻薄本能创造出违背物理定律的奇迹。</span>
       </p>
       <div className='common-image'>
-        <img src={imagesUrl[5]}/>
+        <LazyImage src={imagesUrl[5]} alt='图4'/>
         <div className='common-image-description'>图2.2 我的MacBook Air的基础配置</div>
       </div>
       <h4 className='h4title'>2.3 撰写文档和敲代码</h4>
@@ -90,7 +93,7 @@ const BlogPageContent1x0 = () => {
       </span>
       </p>
       <div className='common-image'>
-        <img src={imagesUrl[6]}/>
+        <LazyImage src={imagesUrl[6]} alt='图5'/>
         <div className='common-image-description'>图2.3 「更多空间」设置</div>
       </div>
       <p>虽然现在MacOS的生态相比Windows来说还是有差距，但是对于软件开发、基本的办公使用以及影音娱乐来说来说其生态已经比较完善，所以在进行撰写文档和敲代码的时候从来没用过之前的Windows游戏本，而且考虑到MacBook的续航非常的恐怖，带出门离电使用的时候既不需要为了延长续航时间费半天劲把显示模式调整为「集显模式」，也不需要担心上课上到一半电脑突然没电，只得冒着被老师发现以及点名的风险回宿舍充电。</p>
@@ -106,7 +109,7 @@ const BlogPageContent1x0 = () => {
         >
           {imagesUrl.map((_,index)=>{
             if(index >= 7 && index <= 8){
-              return <SwiperSlide><div className="swiper-element"><img src={imagesUrl[index]}/></div></SwiperSlide>
+              return <SwiperSlide><div className="swiper-element"><LazyImage src={imagesUrl[index]} alt='图6'/></div></SwiperSlide>
             }
           })}
         </Swiper>
@@ -126,7 +129,7 @@ const BlogPageContent1x0 = () => {
         >
           {imagesUrl.map((_,index)=>{
             if(index >= 9 && index <= 11){
-              return <SwiperSlide><div className="swiper-element"><img src={imagesUrl[index]}/></div></SwiperSlide>
+              return <SwiperSlide><div className="swiper-element"><LazyImage src={imagesUrl[index]} alt='图7'/></div></SwiperSlide>
             }
           })}
         </Swiper>
@@ -135,7 +138,7 @@ const BlogPageContent1x0 = () => {
       <h4 className='h4title'>2.5 远程桌面</h4>
       <p>这种使用场景对我来说还是挺常见的，不管是上课的时候需要连接电脑临时跑学校布置的深度学习任务，还是想躺在床上，连接床下的Windows笔记本进行Ai绘图，亦或者拿着MacBook在外面，想临时用一下放在家里或者宿舍里的Windows笔记本，我都需要使用远程桌面，通过MacBook操作自己的Windows笔记本电脑。以前这种远程需求是拿iPad代替的，但是11寸的iPad屏幕有一点小，哪怕外接键盘或者是带触摸版的键盘，远程桌面的体验也仍然不如MacBook Air。不过远程桌面的需求几乎只要是一个有键盘的轻薄本都能胜任的很好，至少比iPad好，所以也是什么MacBook Air独有的体验。</p>
       <div className='common-image'>
-        <img src={imagesUrl[12]}/>
+        <LazyImage src={imagesUrl[12]} alt='图8'/>
         <div className='common-image-description'>图2.4 在床上使用远程桌面，调用Windows上的Comfy UI画图</div>
       </div>
       <h4 className='h4title'>2.6 触摸版与Apple生态</h4>

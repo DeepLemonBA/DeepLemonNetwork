@@ -18,6 +18,13 @@
   --shadow-color: rgba(0,0,0,0.3);
   --button-font-color: #FFFFFF;
   --font-color-active: rgb(150,150,150);
+  /* 状态色：评论发送成功/失败、警告等提示 */
+  --success-color: #2e7d32;
+  --success-color-hover: #1b5e20;
+  --error-color: #d32f2f;
+  --error-color-hover: #b71c1c;
+  --message-font-color: #FFFFFF;
+  --warning-color: #c77700;
   --swiper-theme-color: var(--primary-color);
   --swiper-pagination-color: var(--primary-color);
   --swiper-navigation-color: var(--primary-color-hover);
@@ -60,6 +67,19 @@
     background-color: var(--primary-color-hover);
   }
 
+  /* 禁用状态（例如发送中的发布按钮、已点赞的按钮） */
+  .blog-button:disabled, .blog-button:disabled:hover, .blog-button.liked-button:hover{
+    background-color: var(--dark-grey-color);
+    color: var(--main-font-color);
+  }
+  .blog-button:disabled, .blog-button.liked-button{
+    cursor: not-allowed;
+  }
+  /* MUI 会给 disabled 按钮加透明度，这里去掉以保持和其它按钮一致的观感 */
+  .MuiButtonBase-root.blog-button.Mui-disabled, .MuiButtonBase-root.blog-button:disabled{
+    opacity: 1;
+  }
+
   .blog-link.disable{
     &, &:link, &:visited, &:hover, &:active{
       cursor:default;
@@ -79,4 +99,10 @@
   --shadow-color: rgba(0,0,0,0.3);
   --button-font-color: rgb(200,200,200);
   --font-color-active:rgb(255,255,255);
+  --success-color: #2e7d32;
+  --success-color-hover: #3c8f41;
+  --error-color: #b3261e;
+  --error-color-hover: #c73c34;
+  --message-font-color: rgb(235,235,235);
+  --warning-color: #d79a2b;
 }

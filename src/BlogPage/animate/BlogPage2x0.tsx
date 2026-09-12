@@ -1,13 +1,16 @@
-﻿import '@/BlogPage/BlogPageContent.scss'
+import '@/BlogPage/BlogPageContent.scss'
 import DownloadIcon from '@mui/icons-material/Download';
 import ImageShower from '@/components/ImageShower/ImageShower';
 import { useState } from 'react';
 import BlogNote from '@/components/BlogNote/BlogNote';
 import SameImagesList from '@/components/SameImagesList/SameImagesList';
 import setContentToLeftNavigationDataHook from '@/hooks/setContentToLeftNavigationData';
+import { getThumbnailUrls } from '@/utils/imageSource';
+import type { ImageModule } from '@/utils/imageSource';
 
-const images = import.meta.glob('@/assets/MainPage/facesets/*.png');
-const imagesUrl = Object.values(images).map((item) => item.name)
+//列表用展示图（webp，体积约为原图 1/9）；查看器内部会自动换回原图
+const images = import.meta.glob<ImageModule>('@/assets/MainPage/facesets/*.webp', { eager: true });
+const imagesUrl = getThumbnailUrls(images);
 //博客内容：基于Stable Diffusion创作的香风智乃表情包
 const BlogPageContent2x0 = () => {
   setContentToLeftNavigationDataHook({index: 2, childIndex:0},null);

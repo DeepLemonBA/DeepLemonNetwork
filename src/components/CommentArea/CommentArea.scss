@@ -1,0 +1,23 @@
+.comment_area{
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background-color: var(--grey-color);
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 5px 5px 5px var(--shadow-color);
+
+  //排序按钮（按时间正序 / 按时间倒序 / 按点赞数）
+  .comment-order-tabs{
+    align-self: center;
+    max-width: 100%;
+    min-height: 2.6rem;
+    margin-bottom: 5px;
+    border-radius: 10px;
+  }
+  
+  @media screen and (max-width: 900px) {
+    padding: 10px;
+  }
+}

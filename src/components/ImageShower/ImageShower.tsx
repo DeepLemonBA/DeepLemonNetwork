@@ -1,11 +1,13 @@
-﻿import '@/components/ImageShower/ImageShower.scss'
+import '@/components/ImageShower/ImageShower.scss'
 import DownloadIcon from '@mui/icons-material/Download';
 import CloseIcon from '@mui/icons-material/Close';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { useEffect, useRef, useState } from 'react';
+import { getOriginalUrl } from '@/utils/imageSource';
 type ImageShowerPropType = {
   inputSrcIndex: number,
+  //传入的通常是列表用的展示图（.webp），组件内部会自动换成原图
   srcArray: string[],
   imgClose: () => void;
 }
@@ -15,14 +17,25 @@ const ImageShower = (prop: ImageShowerPropType) => {
   const imgFunction = useRef<HTMLDivElement>(null);
   const imgShowerInfo = useRef<HTMLDivElement>(null);
   const [ currentSrcIndex, setCurrentSrcIndex ] = useState<number>(prop.inputSrcIndex);
-  //实现图片下载
+  //查看原图：把展示图换回同名的原图（.webp -> .png），保证画质和下载的都是原图
+  const originalSrcArray = prop.srcArray.map(src => getOriginalUrl(src));
+  //实现图片下载（下载的同样是原图）
   function handleDownloadImage(){
-    fetch(prop.srcArray[currentSrcIndex])
+    const originalSrc = originalSrcArray[currentSrcIndex];
+    //构建后的文件名带 hash（xxx-HASH.png），下载时去掉 hash，用户拿到的就是源文件名
+    function buildFileName(source: string, index: number): string {
+      const rawName = decodeURIComponent(source.split('/').pop() || '');
+      if (!rawName) return `image-${index + 1}`;
+      return rawName.replace(/-[A-Za-z0-9_-]{8}(\.[a-z0-9]+)$/i, '$1');
+    }
+    fetch(originalSrc)
       .then(res => res.blob())
       .then(blob => {
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
+        //带上文件名，用户下载到的就是有意义的原名
         a.href = url;
+        a.download = buildFileName(originalSrc, currentSrcIndex);
         a.click();
         URL.revokeObjectURL(url);
       })
@@ -71,8 +84,7 @@ const ImageShower = (prop: ImageShowerPropType) => {
     <div className="image-shower">
       <div className='image-warpper' ref={imgWarpper}> 
         <div className='image-shower-info' ref={imgShowerInfo}><span>第{currentSrcIndex + 1}张，共{prop.srcArray.length}张</span></div>
-        <img src={prop.srcArray[currentSrcIndex]} ref={img}>  
-        </img>
+        <img src={originalSrcArray[currentSrcIndex]} ref={img} alt={`第${currentSrcIndex + 1}张图片`} decoding='async'></img>
         <div className='img-funciton' ref = {imgFunction}>
           <div className='img-function-group'>
             <span onClick={() => imageChange('prev')}><ArrowBackIcon className='icon'/></span>

@@ -1,0 +1,28 @@
+/* 懒加载图片：加载完成前显示占位背景，完成后淡入，避免白块和突兀跳变 */
+@keyframes lazy-image-fade-in{
+  from{
+    opacity: 0;
+  }
+  to{
+    opacity: 1;
+  }
+}
+
+img.lazy-image-loading{
+  background-color: var(--dark-grey-color);
+  /* 占位期间轻微模糊，图片解码完成后淡入 */
+  filter: blur(6px);
+}
+
+img.lazy-image-loaded{
+  background-color: transparent;
+  filter: none;
+  animation: 0.35s ease-out lazy-image-fade-in;
+}
+
+/* 尊重系统的「减少动态效果」设置 */
+@media (prefers-reduced-motion: reduce){
+  img.lazy-image-loaded{
+    animation: none;
+  }
+}

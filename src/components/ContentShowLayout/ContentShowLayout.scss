@@ -3,6 +3,7 @@
   align-items: flex-start;
   width: 80%;
   margin: 15px auto;
+  
   position: relative;
 
   .panel{
@@ -35,6 +36,7 @@
   .blog-body{
     width: calc(75% - 20px);
     overflow-y: hidden;
+    padding: 0px 30px;
   }
   @media screen and (max-width: 900px) {
     flex-direction: column;
@@ -47,6 +49,7 @@
     .blog-body{
       width: 100%;
       overflow-y: hidden;
+      padding: 0px 10px;
     }
   }
 }

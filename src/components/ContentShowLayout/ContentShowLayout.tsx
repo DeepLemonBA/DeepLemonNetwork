@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import type { LeftContent } from '@/components/LeftNavigation/LeftNavigation';
 import type { LayoutInfoType } from '@/Layout/Layout';
+
+import CommentArea from '../CommentArea/CommentArea';
 type ContentShowLayoutPropType = {
   leftContentsData : LeftContent[];
 }
@@ -18,7 +20,6 @@ type ContentToLeftNavigationType = {
   index: number,
   childIndex: number,
   navigationOfContent?: NavigationOfContentItemType[],
-
 }
 
 const ContentShowLayout = (prop: ContentShowLayoutPropType) => {
@@ -30,7 +31,6 @@ const ContentShowLayout = (prop: ContentShowLayoutPropType) => {
       windowPreviousWidth.current = document.documentElement.clientWidth;
       return;
     }else if(windowPreviousWidth.current <= 900 && document.documentElement.clientWidth > 900){
-      console.log("test");
       blogBody.current!.style.width = 'calc(75% - 20px)';
       blogLeftNavigation.current!.style.width = '25%';
       windowPreviousWidth.current = document.documentElement.clientWidth;
@@ -103,8 +103,12 @@ const ContentShowLayout = (prop: ContentShowLayoutPropType) => {
         >
         </div>
       </div>
+      <div>
+
+      </div>
       <div className='blog-body panel' ref = {blogBody}>
         <Outlet context={setContentToLeftNavigationData}/>
+        {contentToLeftNavigationData && <CommentArea articleId={'id_'+contentToLeftNavigationData.index + 'x' + contentToLeftNavigationData.childIndex}></CommentArea>}
       </div>
     </div>
   )

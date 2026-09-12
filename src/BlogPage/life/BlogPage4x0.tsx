@@ -1,15 +1,17 @@
 import '@/BlogPage/BlogPageContent.scss'
+import LazyImage from '@/components/LazyImage/LazyImage';
+import { getThumbnailUrls } from '@/utils/imageSource';
+import type { ImageModule } from '@/utils/imageSource';
 import { useRef } from 'react';
-import { leftContents } from '../BlogPage';
-import PageInfo from '@/components/PageInfo/PageInfo';
 import setContentToLeftNavigationDataHook from "@/hooks/setContentToLeftNavigationData";
 import { Swiper,SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination } from 'swiper/modules';
 import Amap from '@/components/Amap/Amap';
 //@ts-ignore
 import 'swiper/css/bundle'
-const images = import.meta.glob('@/assets/BlogPage/BlogPage4x0/*.png');
-const imagesUrl = Object.values(images).map((item) => item.name)
+const articleId = '4x0';
+const images = import.meta.glob<ImageModule>('@/assets/BlogPage/BlogPage4x0/*.webp', { eager: true });
+const imagesUrl = getThumbnailUrls(images);
 const BlogPage4x0 = () => {
   const blogPageContentRef = useRef<HTMLDivElement>(null);
   setContentToLeftNavigationDataHook({index:4, childIndex:0},blogPageContentRef);
@@ -21,15 +23,15 @@ const BlogPage4x0 = () => {
       <p>这家店是在保证肉质还算可以的情况下，性价比比较高的韩式烤肉店，截止到写文章，我大概已经吃了不下20次。这家店主打各种牛肉，当然也有羊肉猪肉和其他小食可选，我以前会在工作日的时候点工作日套餐，一般来说工作日套餐仅需100左右，并且不管是中午晚上均可食用。再往上一档就是150左右的牛横膈膜+牛肋条套餐了。但是现在牛横膈膜+牛肋条套餐来到了120的价位，而根据我这几天的试吃，其牛横膈膜、牛肋条会比基础套餐就有的安格斯后胸肉、雪花牛五花、雪花牛板腱更好吃，而且这个套餐不限制工作日，我非常推荐点这个120+的牛横膈膜+牛肋条套餐！</p>
       <p>他家肉的品质都比较上乘，烤到五六分熟以后入口就有一股牛肉特有的香味，这种香味让我流连忘返，一周内能吃三次！</p>
       <div className='common-image'>
-        <img src={imagesUrl[0]}/>
+        <LazyImage src={imagesUrl[0]} alt='图1'/>
         <div className='common-image-description'>图1.1 两个我比较推荐的套餐</div>
       </div>
       <div className='common-image'>
-        <img src={imagesUrl[1]}/>
+        <LazyImage src={imagesUrl[1]} alt='图2'/>
         <div className='common-image-description'>图1.2 就餐环境</div>
       </div>
       <div className='common-image'>
-        <img src={imagesUrl[2]}/>
+        <LazyImage src={imagesUrl[2]} alt='图3'/>
         <div className='common-image-description'>图1.3 美味的牛肋条和横膈膜</div>
       </div>
       <div className='swiper-image'>
@@ -44,7 +46,7 @@ const BlogPage4x0 = () => {
         >
           {imagesUrl.map((_,index)=>{
             if((index >= 5 && index <= 7)){
-              return <SwiperSlide><div className="swiper-element"><img src={imagesUrl[index]}/></div></SwiperSlide>
+              return <SwiperSlide><div className="swiper-element"><LazyImage src={imagesUrl[index]} alt='图4'/></div></SwiperSlide>
             }
           })}
         </Swiper>
@@ -52,7 +54,7 @@ const BlogPage4x0 = () => {
       </div>
       <p>推荐周一到周四过去吃，周五以及休息日过去吃是有可能要排队的。如果一定要休息日过去吃，要不中午去，要不晚上5点之前到。P.S. 有一次我周五下午6点去，排长队；还有一次下午5点去，在里面吃了一个小时不到外面就开始排队了，等我出来的时候已经大排长龙了，大排长龙如图1.4所示</p>
       <div className='common-image'>
-        <img src={imagesUrl[11]}/>
+        <LazyImage src={imagesUrl[11]} alt='图5'/>
         <div className='common-image-description'>图1.4 吃完以后看到一堆人在排队</div>
       </div>
       <Amap name = '韩舍炭火烤肉(无锡滨湖万象汇店)' description='无锡滨湖万象汇L5层' position={[120.26096,31.541698]}></Amap>
@@ -63,11 +65,11 @@ const BlogPage4x0 = () => {
       <p>这家店附近还有两家涮羊肉店，一家是跟他相邻的柒爷自助·老北京涮羊肉，另一家是脸盆涮羊肉但是我没有试过，那两家都是自助，如果京润老北京涮羊肉没位置了可以看看那两家。</p>
       <p>图2.1是我25年12月份去吃时拍的，图2.2是我25年上半年去吃时拍的。</p>
       <div className='common-image'>
-        <img src={imagesUrl[3]}/>
+        <LazyImage src={imagesUrl[3]} alt='图6'/>
         <div className='common-image-description'>图2.1 京润阁老北京涮羊肉店铺内景</div>
       </div>
       <div className='common-image'>
-        <img src={imagesUrl[4]}/>
+        <LazyImage src={imagesUrl[4]} alt='图7'/>
         <div className='common-image-description'>图2.2 京润阁老北京涮羊肉店铺外桌</div>
       </div>
       <Amap name = '京润阁老北京涮羊肉' position={[120.281697,31.536219]}></Amap>
@@ -85,7 +87,7 @@ const BlogPage4x0 = () => {
         >
           {imagesUrl.map((_,index)=>{
             if((index >= 8 && index <= 10)){
-              return <SwiperSlide><div className="swiper-element"><img src={imagesUrl[index]}/></div></SwiperSlide>
+              return <SwiperSlide><div className="swiper-element"><LazyImage src={imagesUrl[index]} alt='图8'/></div></SwiperSlide>
             }
           })}
         </Swiper>
@@ -109,7 +111,7 @@ const BlogPage4x0 = () => {
         >
           {imagesUrl.map((_,index)=>{
             if((index >= 12 && index <= 14)){
-              return <SwiperSlide><div className="swiper-element"><img src={imagesUrl[index]}/></div></SwiperSlide>
+              return <SwiperSlide><div className="swiper-element"><LazyImage src={imagesUrl[index]} alt='图9'/></div></SwiperSlide>
             }
           })}
         </Swiper>
@@ -151,7 +153,7 @@ const BlogPage4x0 = () => {
       <Amap name = '鲜牛气·贵州彝族烤肉（东绛店）' position={[120.29776,31.508044]}></Amap>
       <p>这次美食推荐就先到这里啦～你看到这篇文章的时候我大概还没有完全写完这篇文章，后面还会慢慢补充！</p>
     </div>
-
+    
   )
 }
 export default BlogPage4x0;

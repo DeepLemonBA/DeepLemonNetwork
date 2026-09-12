@@ -1,16 +1,19 @@
 import '@/BlogPage/BlogPageContent.scss'
+import LazyImage from '@/components/LazyImage/LazyImage';
 import { leftContents } from '../BlogPage';
 import PageInfo from '@/components/PageInfo/PageInfo';
 import { Swiper,SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination } from 'swiper/modules';
 import setContentToLeftNavigationDataHook from "@/hooks/setContentToLeftNavigationData";
+import { getThumbnailUrls } from '@/utils/imageSource';
+import type { ImageModule } from '@/utils/imageSource';
 import Amap from '@/components/Amap/Amap';
 //@ts-ignore
 import 'swiper/css/bundle'
-const images = import.meta.glob('@/assets/BlogPage/BlogPage2x1/*.png');
-const imagesGroup1 = import.meta.glob('@/assets/BlogPage/BlogPage2x1/imgGroup1/*.png');
-const imagesUrl = Object.values(images).map((item) => item.name)
-const imagesGroup1Url = Object.values(imagesGroup1).map((item) => item.name)
+const images = import.meta.glob<ImageModule>('@/assets/BlogPage/BlogPage2x1/*.webp', { eager: true });
+const imagesGroup1 = import.meta.glob<ImageModule>('@/assets/BlogPage/BlogPage2x1/imgGroup1/*.webp', { eager: true });
+const imagesUrl = getThumbnailUrls(images)
+const imagesGroup1Url = getThumbnailUrls(imagesGroup1)
 
 const BlogPageContent2x1 = () => {
   setContentToLeftNavigationDataHook({index:2,childIndex:1}, null)
@@ -30,7 +33,7 @@ const BlogPageContent2x1 = () => {
         >
           {imagesUrl.map((_,index)=>{
             if((index >= 0 && index <= 1)){
-              return <SwiperSlide><div className="swiper-element"><img src={imagesUrl[index]}/></div></SwiperSlide>
+              return <SwiperSlide><div className="swiper-element"><LazyImage src={imagesUrl[index]} alt='图1'/></div></SwiperSlide>
             }
           })}
         </Swiper>
@@ -50,7 +53,7 @@ const BlogPageContent2x1 = () => {
         >
           {imagesUrl.map((_,index)=>{
             if((index >= 2 && index <= 4)){
-              return <SwiperSlide><div className="swiper-element"><img src={imagesUrl[index]}/></div></SwiperSlide>
+              return <SwiperSlide><div className="swiper-element"><LazyImage src={imagesUrl[index]} alt='图2'/></div></SwiperSlide>
             }
           })}
         </Swiper>
@@ -69,7 +72,7 @@ const BlogPageContent2x1 = () => {
           simulateTouch
         >
           {imagesGroup1Url.map((_,index)=>{
-              return <SwiperSlide><div className="swiper-element"><img src={imagesGroup1Url[index]}/></div></SwiperSlide>
+              return <SwiperSlide><div className="swiper-element"><LazyImage src={imagesGroup1Url[index]} alt='图3'/></div></SwiperSlide>
           })}
         </Swiper>
         <div className='common-image-description'>图组3 生成的智乃生日图（原图）</div>

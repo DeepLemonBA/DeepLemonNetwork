@@ -194,11 +194,15 @@ const LeftNavigation = (prop: LeftNavigationProp) => {
   const debounceUpdateActiveItemOfNavigationOfContent:Function = debounceFunction(() => {setActiveItemOfNavigationOfContent(updateActiveItemOfNavigationOfContent(prop.contentToLeftNavigationData!.navigationOfContent!,[]))} ,50);
 
   useEffect(() => {
+    //获取移动端、桌面端时实际字体高度，来调整导航栏高度
     const tempUl = navUlElements.current[0]!.cloneNode(true);
+
     ((tempUl as HTMLElement).querySelector('.ulTitle') as HTMLElement).style.padding = '5px 15px';
     ((tempUl as HTMLElement).querySelector('.normalLi') as HTMLElement).style.lineHeight = '2rem';
     ((tempUl as HTMLElement).querySelector('.normalLi') as HTMLElement).style.height = ' 2rem';
+
     navContainerRef.current!.append(tempUl);
+
     navTitleHeightPC.current = ((tempUl as HTMLElement).querySelector(".ulTitle")! as HTMLElement).offsetHeight;
     navSubTitleHeightPC.current = ((tempUl as HTMLElement).querySelector(".normalLi")! as HTMLElement).offsetHeight;
     // console.log("pc",navTitleHeightPC.current, navTitleHeightPC.current);

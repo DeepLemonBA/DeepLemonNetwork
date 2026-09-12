@@ -1,0 +1,65 @@
+{
+    "comments":[
+      {
+      "name": "深柠",
+      "content": "hello world",
+      "createdAt": "2026-01-01 00:00:00",
+      "likes": 501,
+      "image_links": [],
+      "childCommentsNumber": 0,
+      "id": 1,
+      "layer": 1,
+      "parentId": -1,
+      "articleId": "id_0x0"
+    },
+    {
+      "name": "深柠",
+      "content": "hello world2",
+      "createdAt": "2026-01-01 00:00:00",
+      "likes": 502,
+      "image_links": [],
+      "childCommentsNumber": 2,
+      "id": 2,
+      "layer": 1,
+      "parentId": -1,
+      "articleId": "id_0x0"
+    },
+    {
+      "name": "深柠",
+      "content": "hello world3",
+      "createdAt": "2026-01-01 00:00:00",
+      "likes": 530,
+      "image_links": [],
+      "childCommentsNumber": 1,
+      "id": 3,
+      "layer": 2,
+      "parentId": 2,
+      "articleId": "id_0x0"
+    },
+    {
+      "name": "深柠",
+      "content": "hello world3",
+      "createdAt": "2026-01-01 00:00:00",
+      "likes": 520,
+      "image_links": [],
+      "childCommentsNumber": 0,
+      "id": 4,
+      "layer": 2,
+      "parentId": 2,
+      "articleId": "id_0x0"
+    },
+    {
+      "name": "深柠",
+      "content": "hello world3",
+      "createdAt": "2026-01-01 00:00:00",
+      "likes": 540,
+      "image_links": [],
+      "childCommentsNumber": 0,
+      "id": 5,
+      "layer": 3,
+      "parentId": 3,
+      "articleId": "id_0x0"
+    }
+  ]
+}
+

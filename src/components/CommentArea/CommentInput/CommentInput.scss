@@ -1,0 +1,133 @@
+.comment-input{
+  padding: 10px;
+  background-color: var(--dark-grey-color);
+  border-radius: 10px;
+  box-shadow: 5px 5px 5px var(--shadow-color);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  .comment-input-funciton{
+    display: flex;
+    justify-content: end;
+    gap: 5px;
+    flex-wrap: wrap;
+    .comment-input-style{
+      display: flex;
+    }
+    .comment-name-and-submit{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 2px;
+      .comment-name{
+        color: var(--main-font-color);
+        background-color: var(--secondary-color);
+        height: 2rem;
+        border: none;
+        border-radius: 10px 0px 0px 10px;
+        padding: 10px;
+        padding-right: 0px;
+        min-width: 0px;
+        font-size: 0.8rem;
+        &:focus{
+          outline: none;
+        }
+        &:disabled{
+          background-color: var(--grey-color);
+          cursor: not-allowed;
+        }
+      }
+      .comment-submit{
+        border-radius: 0px 10px 10px 0px;
+        margin: 0px;
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+    }
+  }
+  .comment-textarea{
+    color: var(--main-font-color);
+    background-color: var(--secondary-color);
+    width: 100%;
+    border-radius: 10px;
+    border-style: none;
+    resize: none;
+    height: 100px;
+    padding: 10px;
+    box-sizing: border-box;
+    &:focus{
+      outline-style: none;
+    }
+    &:disabled{
+      background-color: var(--grey-color);
+      cursor: not-allowed;
+    }
+  }
+  //字数统计
+  .comment-count{
+    align-self: flex-end;
+    font-size: 0.75rem;
+    color: var(--font-color-active);
+    user-select: none;
+  }
+  //发送状态提示：独占一行，直接显示在回复框下方
+  .message-box{
+    color: var(--message-font-color);
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    line-height: 1.4;
+    word-break: break-word;
+    .icon{
+      flex-shrink: 0;
+    }
+    &.comment-sending{
+      background-color: var(--primary-color);
+      .icon{
+        @keyframes icon-rotate{
+          from{
+            transform: rotate(0deg);
+          }
+          to{
+            transform: rotate(360deg);
+          }
+        }
+        animation: 1s linear 0s infinite icon-rotate;
+      }
+    }
+    &.comment-fail{
+      background-color: var(--error-color);
+    }
+    &.comment-success{
+      background-color: var(--success-color);
+    }
+  }
+
+  /*输入框的四种状态*/
+    &.normal{
+      .message-box{
+        display: none;
+      }
+    }
+    &.sending{
+      .comment-textarea{
+        background-color: var(--grey-color);
+      }
+      .comment-input-funciton{
+        .comment-name-and-submit{
+          .comment-name{
+            background-color: var(--grey-color);
+          }
+        }
+      }
+    }
+  &.reply{
+    margin-top: 5px;
+  }
+  //新建的回复框与已发送的回复框之间留出间距
+  & + .comment-input.reply{
+    margin-top: 5px;
+  }
+}
