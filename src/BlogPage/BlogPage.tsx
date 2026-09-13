@@ -10,9 +10,14 @@ const leftContents = [
         title: '首页',
         type: 'sub-title',
         href: '/BlogPage',
-        date: '2025-12-04'
-        
+        date: '2025-12-04'  
       },
+      {
+        title: '简历',
+        type: 'sub-title',
+        href: '/BlogPage/Resume',
+        date: '2026-09-13'
+      }
     ]
   },
   {

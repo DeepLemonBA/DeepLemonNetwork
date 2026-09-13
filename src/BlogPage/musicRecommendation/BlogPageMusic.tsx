@@ -166,7 +166,7 @@ const BlogPageMusic = () => {
             } 
           </ul>
         </div>}
-        <div className='music-comment'><BlogNote title='评论'>{musicList[musicIndex].comment}</BlogNote></div>
+        <div className='music-comment'><BlogNote title='关于该曲目'>{musicList[musicIndex].comment}</BlogNote></div>
       </div>
     )
   }else{

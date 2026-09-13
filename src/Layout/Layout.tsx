@@ -13,11 +13,11 @@ const menuItems: MenuItem[] = [
   },
   {
     name:'博客',
-    path:'/BlogPage?index=0childIndex=0',
+    path:'/BlogPage',
   },
   {
     name:'小项目',
-    path:'/TinyProjectsPage?index=0childIndex=0',
+    path:'/TinyProjectsPage',
   },
   {
     name:'关于',

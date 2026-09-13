@@ -168,13 +168,18 @@ const MainPage = () => {
   //实现MainPage3轮播图--开始
   function tripImagesShowImplement(speed: number, interval: number){
     async function tripImagesShow(){ 
-      if(tripImageLIFirstInArray2.current!.getBoundingClientRect().x < 0){
-        currentPosOfTripImageContainer.current = tripImageLIFirstInArray2.current!.getBoundingClientRect().x - speed
-        tripImagesContainer.current!.style.left = currentPosOfTripImageContainer.current + 'px';
+      //页面切走后组件已卸载，此时 ref 为 null，必须直接结束。
+      //否则 setTimeout 里已经排队的那一拍会去读 null 报错（路由懒加载后页面会中途卸载，会真实触发）
+      if(!tripImageLIFirstInArray2.current || !tripImagesContainer.current){
+        return;
+      }
+      if(tripImageLIFirstInArray2.current.getBoundingClientRect().x < 0){
+        currentPosOfTripImageContainer.current = tripImageLIFirstInArray2.current.getBoundingClientRect().x - speed
+        tripImagesContainer.current.style.left = currentPosOfTripImageContainer.current + 'px';
         tripImageShowTimer.current = setTimeout(tripImagesShow ,interval);
       }else{
         currentPosOfTripImageContainer.current -= speed;
-        tripImagesContainer.current!.style.left = currentPosOfTripImageContainer.current + 'px';
+        tripImagesContainer.current.style.left = currentPosOfTripImageContainer.current + 'px';
         tripImageShowTimer.current = setTimeout(tripImagesShow ,interval);
       }
     }
@@ -194,6 +199,10 @@ const MainPage = () => {
     navigate('/BlogPage/BlogPage2x0');
   }
 
+  function handleClickEnterBlogButton(){
+    navigate('/BlogPage');
+  }
+
   return (
     <>
       <div className = 'MainPage-Part1' ref = {mainPagePart1}>
@@ -202,6 +211,10 @@ const MainPage = () => {
             {mainContent}<span className='content-end'>
               <span className='content-end-word'>1145141919810</span>
             </span>
+          </div>
+          <div className='content2'>
+            <button className='enter-blog-button' onClick={handleClickEnterBlogButton}>进入博客</button>
+            <div>或者，先滑动往下看看？</div>
           </div>
         </div>
       </div>

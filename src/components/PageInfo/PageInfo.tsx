@@ -1,7 +1,6 @@
 
 import '@/components/PageInfo/PageInfo.scss'
 import type { LeftContent } from '../LeftNavigation/LeftNavigation'
-import { useLocation } from 'react-router-dom'
 type PageInfoPropType = {
   leftContents: LeftContent[];
   index: number,

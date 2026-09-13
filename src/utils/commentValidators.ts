@@ -30,7 +30,11 @@ function validateCommentName(name: string): string {
   if (typeof name !== 'string') {
     throw new Error('昵称不合法');
   }
+
   const trimmedName = name.trim();
+  if(trimmedName.length >= 30){
+    throw new Error('昵称长度不能超过30');
+  }
   if (!trimmedName) {
     throw new Error('昵称不能为空');
   }

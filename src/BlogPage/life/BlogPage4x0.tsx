@@ -9,7 +9,6 @@ import { Navigation, Pagination } from 'swiper/modules';
 import Amap from '@/components/Amap/Amap';
 //@ts-ignore
 import 'swiper/css/bundle'
-const articleId = '4x0';
 const images = import.meta.glob<ImageModule>('@/assets/BlogPage/BlogPage4x0/*.webp', { eager: true });
 const imagesUrl = getThumbnailUrls(images);
 const BlogPage4x0 = () => {

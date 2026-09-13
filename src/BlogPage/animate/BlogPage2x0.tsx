@@ -21,6 +21,7 @@ const BlogPageContent2x0 = () => {
   function handleImgClick(srcIndex: number){
     setIsImageShow(true);
     setImageShowSrcIndex(srcIndex);
+
   }
 
   return (
@@ -42,36 +43,6 @@ const BlogPageContent2x0 = () => {
       <BlogNote title='Note'>这些表情包随便使用，但是最好注明出处，当然不注明也可以。</BlogNote>
       
     
-      {/* <table>
-        <caption>
-          角色色系
-        </caption>
-        <thead>
-          <tr>
-            <th scope='col'>角色</th>
-            <th scope='col'>色系</th>
-            <th scope='col'>备注</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope='row'>香风智乃</th>
-            <td>蓝色</td>
-            <td>无</td>
-          </tr>
-          <tr>
-            <th scope='row'>保登心爱</th>
-            <td>橙色</td>
-            <td>无</td>
-          </tr>
-          <tr>
-            <th scope='row'>天天座理世</th>
-            <td>紫色</td>
-            <td>无</td>
-          </tr>
-        </tbody>
-      </table> */}
-
       <a target="_blank" className = 'blog-link' href='https://www.pixiv.net/artworks/130506412'>点此进入pixiv链接</a>
       {isImageShow && <ImageShower inputSrcIndex = {imageShowSrcIndex} srcArray = {imagesUrl} imgClose = {() => setIsImageShow(false)}/>}
     </div>

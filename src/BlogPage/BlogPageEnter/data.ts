@@ -1,1 +1,2 @@
-import type { ToDoListItemType } from "@/components/ToDoList/ToDoList"
+//此文件原本只导出一个未被使用的类型，会阻塞 tsc 构建，已清理。
+//如果后续要放 BlogPageEnter 的数据，可以在这里追加。
