@@ -8,8 +8,6 @@ import ImageShower from '@/components/ImageShower/ImageShower';
 
 import personalDevices from './personalDevices.tsx';
 import personalInfo from './personalInfo.ts';
-import Minato1 from '@/assets/About/friendlLink/Minato1.jpg'
-
 import '@/BlogPage/BlogPageContent.scss'
 import ToDoList from '@/components/ToDoList/ToDoList';
 import type { ToDoListItemType } from "@/components/ToDoList/ToDoList"

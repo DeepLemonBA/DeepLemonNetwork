@@ -13,6 +13,7 @@ import HdrWeakIcon from '@mui/icons-material/HdrWeak';
 import HdrStrongIcon from '@mui/icons-material/HdrStrong';
 import BlogNote from '@/components/BlogNote/BlogNote'
 import setContentToLeftNavigationDataHook from '@/hooks/setContentToLeftNavigationData'
+
 const BlogPageMusic = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -172,7 +173,7 @@ const BlogPageMusic = () => {
   }else{
     return(
       <div className = 'blog-page-content'>
-        <div>Query参数无效，请从左侧菜单栏选择页面</div>
+        <div>您输入的参数有问题</div>
       </div>
     )
   }

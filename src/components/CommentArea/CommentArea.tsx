@@ -1,5 +1,5 @@
 import '@/components/CommentArea/CommentArea.scss'
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
 import CommentInput from './CommentInput/CommentInput'
@@ -31,6 +31,8 @@ const CommentArea = (prop: CommentAreaPropType) => {
   function handleCommentPosted() {
     setReloadToLastPageToken(previous => previous + 1);
   }
+  useEffect(() => {
+  })
 
   return (
     <div className='comment_area'>

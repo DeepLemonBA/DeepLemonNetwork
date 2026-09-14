@@ -50,6 +50,7 @@ function setContentToLeftNavigationDataHook(data:ContentToLeftNavigationType,blo
       data.navigationOfContent = navigationOfContent;
     }
     setContentToLeftNavigationData(data);
-  },[])
+  },[data])
 } 
 export default setContentToLeftNavigationDataHook;
+//用于音乐页面，音乐页面要求
