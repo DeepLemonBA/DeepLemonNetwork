@@ -214,7 +214,7 @@ const MainPage = () => {
           </div>
           <div className='content2'>
             <button className='enter-blog-button' onClick={handleClickEnterBlogButton}>进入博客</button>
-            <div>或者，先滑动往下看看？</div>
+            <div className='scroll-sign'>或者，先滑动往下看看？</div>
           </div>
         </div>
       </div>

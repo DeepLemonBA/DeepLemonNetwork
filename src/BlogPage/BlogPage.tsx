@@ -3,7 +3,7 @@ import musicList from '@/BlogPage/musicRecommendation/musicList';
 import ContentShowLayout from '@/components/ContentShowLayout/ContentShowLayout';
 const leftContents = [
   {
-    title: '首页',
+    title: '首页和简历',
     type: 'main',
     children:[
       {
