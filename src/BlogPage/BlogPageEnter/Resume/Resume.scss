@@ -1,7 +1,9 @@
-/*简历页：整体沿用博客的圆角面板 + 灰阶卡片风格，不使用渐变*/
+/*简历页：沿用博客的圆角卡片与灰阶配色；不使用主题主色（蓝）与渐变，保证深色背景下也有足够对比度*/
 
 .resume-page{
   width: 100%;
+  /*整页控制在 A4 一页内，分区间距比正文略紧*/
+  gap: 10px;
   /*覆盖博客正文的全局排版（首行缩进只适合文章）*/
   p{
     text-indent: 0;
@@ -18,24 +20,24 @@
   }
 }
 
-/*头部：头像 + 姓名 + 角色 + 联系方式*/
+/*头部：头像 + 姓名 + 定位 + 求职意向 + 联系方式*/
 .resume-header{
   display: flex;
   align-items: center;
-  gap: 24px;
-  padding: 24px;
-  border-radius: 20px;
+  gap: 16px;
+  padding: 12px 14px;
+  border-radius: 14px;
   background-color: var(--grey-color);
 
   .resume-avatar{
-    flex: 0 0 108px;
-    width: 108px;
-    height: 108px;
-    border-radius: 20px;
+    flex: 0 0 72px;
+    width: 72px;
+    height: 72px;
+    border-radius: 10px;
     object-fit: cover;
     background-color: var(--dark-grey-color);
-    box-shadow: 0 0 0 4px var(--secondary-color);
-    font-size: 0.85rem;
+    box-shadow: 0 0 0 3px var(--secondary-color);
+    font-size: 0.75rem;
     text-align: center;
   }
 
@@ -44,174 +46,144 @@
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 4px;
   }
 
   .resume-name-row{
     display: flex;
     align-items: baseline;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
 
     .resume-name{
-      font-size: 1.65rem;
+      font-size: 1.28rem;
       font-weight: 700;
       letter-spacing: 1px;
     }
     .resume-name-en{
-      font-size: 0.95rem;
+      font-size: 0.82rem;
       opacity: 0.5;
     }
   }
 
   .resume-headline{
-    font-size: 0.92rem;
-    line-height: 1.7;
-    font-weight: 600;
-    color: var(--primary-color);
+    font-size: 0.82rem;
+    line-height: 1.55;
+    opacity: 0.85;
   }
 
-  /*求职意向：主投岗位用实心胶囊突出*/
   .resume-roles{
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
+    font-size: 0.8rem;
 
     .resume-roles-label{
       display: flex;
       align-items: center;
-      gap: 5px;
-      font-size: 0.88rem;
+      gap: 4px;
       font-weight: 600;
 
       .MuiSvgIcon-root{
-        font-size: 1.1rem;
-        color: var(--primary-color);
+        font-size: 1rem;
+        opacity: 0.6;
       }
     }
     .resume-role{
-      padding: 3px 14px;
-      border: 1px solid var(--dark-grey-color);
+      padding: 1px 10px;
       border-radius: 999px;
-      background-color: var(--secondary-color);
-      font-size: 0.85rem;
+      background-color: var(--main-font-color);
+      color: var(--secondary-color);
+      font-weight: 600;
+      opacity: 1;
     }
+    /*主投岗位：文字色/背景色互换，明暗主题下都清晰*/
     .resume-role.primary{
-      border-color: var(--primary-color);
       background-color: var(--primary-color);
       color: var(--button-font-color);
-      font-weight: 600;
     }
   }
 
   .resume-contact-list{
     display: flex;
     flex-wrap: wrap;
-    gap: 6px 18px;
+    gap: 3px 14px;
 
     .resume-contact-item{
       display: flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.86rem;
-      opacity: 0.9;
+      gap: 5px;
+      font-size: 0.77rem;
+      opacity: 0.85;
 
       .MuiSvgIcon-root{
-        font-size: 1.05rem;
-        color: var(--primary-color);
+        font-size: 0.9rem;
+        opacity: 0.7;
       }
       a{
-        transition: color 0.3s ease;
+        transition: opacity 0.3s ease;
         &:hover{
-          color: var(--primary-color);
+          text-decoration: underline;
         }
       }
     }
   }
 }
 
-/*通用分区：标题 + 内容*/
+/*分区：标题 + 内容*/
 .resume-section{
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 6px;
 
   .resume-section-title{
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding-bottom: 8px;
+    gap: 6px;
+    padding-bottom: 4px;
     border-bottom: 2px solid var(--grey-color);
-    font-size: 1.15rem;
+    font-size: 0.98rem;
 
     .MuiSvgIcon-root{
-      font-size: 1.25rem;
-      color: var(--primary-color);
+      font-size: 1.05rem;
+      opacity: 0.6;
     }
   }
-
   .resume-section-body{
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 6px;
   }
 }
 
-/*胶囊标签：技术栈、技能关键词*/
-.resume-keyword-list{
+/*专业技能：标签 + 说明的紧凑两栏*/
+.resume-skill-list{
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  flex-direction: column;
+  gap: 4px;
 
-  .resume-keyword{
-    padding: 2px 10px;
-    border: 1px solid var(--dark-grey-color);
-    border-radius: 999px;
-    font-size: 0.78rem;
-    opacity: 0.85;
-  }
-}
-
-/*技能清单*/
-.resume-skill{
-  display: flex;
-  gap: 14px;
-  padding: 14px 16px;
-  border-radius: 15px;
-  background-color: var(--grey-color);
-
-  .resume-skill-icon{
-    flex: 0 0 36px;
+  .resume-skill-item{
     display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    background-color: var(--secondary-color);
-
-    .MuiSvgIcon-root{
-      font-size: 1.15rem;
-      color: var(--primary-color);
-    }
-  }
-
-  .resume-skill-main{
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+    gap: 10px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background-color: var(--grey-color);
 
     .resume-skill-label{
-      font-size: 0.98rem;
+      flex: 0 0 7rem;
+      font-size: 0.84rem;
       font-weight: 600;
+      @media screen and (max-width: 900px) {
+        flex: 0 0 auto;
+      } 
     }
-    .resume-skill-description{
-      font-size: 0.9rem;
-      line-height: 1.75;
-      opacity: 0.88;
+    .resume-skill-text{
+      flex: 1;
+      min-width: 0;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      opacity: 0.85;
     }
   }
 }
@@ -220,116 +192,64 @@
 .resume-project{
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 18px;
-  border-radius: 20px;
+  gap: 4px;
+  padding: 9px 12px;
+  border-radius: 12px;
   background-color: var(--grey-color);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-
-  &:hover{
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px var(--shadow-color);
-  }
 
   .resume-project-head{
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
 
     .resume-project-name{
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 1.05rem;
+      font-size: 0.92rem;
       font-weight: 700;
-
-      .MuiSvgIcon-root{
-        font-size: 1.15rem;
-        color: var(--primary-color);
-      }
     }
     .resume-project-role{
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--primary-color);
+      font-size: 0.77rem;
+      opacity: 0.7;
     }
   }
-
-  .resume-project-link{
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 0.82rem;
-    color: var(--primary-color);
-    transition: color 0.3s ease;
-
-    .MuiSvgIcon-root{
-      font-size: 0.95rem;
-    }
-    &:hover{
-      color: var(--primary-color-hover);
-    }
+  .resume-project-stack{
+    font-size: 0.75rem;
+    line-height: 1.45;
+    opacity: 0.65;
   }
-
-  .resume-project-description{
-    font-size: 0.9rem;
-    line-height: 1.75;
-    opacity: 0.88;
+  .resume-project-summary{
+    font-size: 0.81rem;
+    line-height: 1.55;
+    opacity: 0.85;
   }
 }
 
-/*通用要点列表：一级实心圆点，二级空心圆点*/
+/*要点列表*/
 .resume-point-list{
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  font-size: 0.9rem;
-  line-height: 1.75;
+  gap: 2px;
+  font-size: 0.82rem;
+  line-height: 1.55;
 
   > li{
     position: relative;
-    padding-left: 16px;
+    padding-left: 14px;
 
     &::before{
       content: '';
       position: absolute;
       left: 2px;
-      top: 0.65em;
-      width: 6px;
-      height: 6px;
+      top: 0.6em;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
-      background-color: var(--primary-color);
+      background-color: var(--main-font-color);
+      opacity: 0.45;
     }
-
     .resume-point-label{
       font-weight: 600;
-    }
-  }
-
-  .resume-sub-point-list{
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    margin-top: 5px;
-
-    > li{
-      position: relative;
-      padding-left: 14px;
-      font-size: 0.86rem;
-      opacity: 0.85;
-
-      &::before{
-        content: '';
-        position: absolute;
-        left: 2px;
-        top: 0.68em;
-        width: 5px;
-        height: 5px;
-        border: 1px solid var(--primary-color);
-        border-radius: 50%;
-      }
     }
   }
 }
@@ -338,9 +258,9 @@
 .resume-education{
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 18px;
-  border-radius: 20px;
+  gap: 3px;
+  padding: 9px 12px;
+  border-radius: 12px;
   background-color: var(--grey-color);
 
   .resume-education-head{
@@ -348,74 +268,47 @@
     align-items: baseline;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
 
     .resume-school{
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 1.02rem;
+      font-size: 0.92rem;
       font-weight: 700;
-
-      .MuiSvgIcon-root{
-        font-size: 1.15rem;
-        color: var(--primary-color);
-      }
     }
     .resume-education-highlight{
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--primary-color);
+      font-size: 0.77rem;
+      opacity: 0.7;
     }
   }
-
   .resume-education-line{
     display: flex;
-    gap: 8px;
-    font-size: 0.9rem;
-    line-height: 1.75;
-    opacity: 0.88;
+    gap: 6px;
+    font-size: 0.82rem;
+    line-height: 1.55;
+    opacity: 0.85;
 
     .resume-education-key{
       flex: 0 0 auto;
       font-weight: 600;
-      opacity: 0.9;
     }
   }
 }
 
-/*页脚*/
-.resume-footer{
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 6px 0;
-  font-size: 0.88rem;
-  opacity: 0.6;
-
-  .MuiSvgIcon-root{
-    font-size: 1.1rem;
-    color: var(--primary-color);
-  }
-}
-
-/*移动端：头像与信息居中，卡片收窄内边距*/
+/*移动端：头像与信息居中，两栏改为上下排列*/
 @media screen and (max-width: 700px){
   .resume-page{
     .resume-header{
       flex-direction: column;
-      gap: 16px;
-      padding: 20px 16px;
+      gap: 12px;
+      padding: 14px;
+      text-align: center;
 
       .resume-avatar{
-        flex: 0 0 96px;
-        width: 96px;
-        height: 96px;
+        flex: 0 0 72px;
+        width: 72px;
+        height: 72px;
       }
       .resume-header-main{
         align-items: center;
-        text-align: center;
       }
       .resume-name-row,
       .resume-roles,
@@ -423,21 +316,12 @@
         justify-content: center;
       }
       .resume-name{
-        font-size: 1.4rem;
+        font-size: 1.15rem;
       }
     }
-    .resume-skill{
+    .resume-skill-item{
       flex-direction: column;
-      gap: 10px;
-      padding: 12px;
-    }
-    .resume-project,
-    .resume-education{
-      padding: 14px;
-    }
-    .resume-project:hover{
-      transform: none;
-      box-shadow: none;
+      gap: 2px;
     }
   }
 }
