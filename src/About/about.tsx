@@ -43,8 +43,9 @@ const friendsLinkList = [
   {
     name: '小涵Naiwenel',
     link: 'https://www.naiwenel.com/',
-    avatar: 'https://github.com/yuhan2680/yuhan2680/blob/main/%E5%A4%B4%E5%83%8F.jpg',
-  }
+    avatar: 'https://avatars.githubusercontent.com/u/89262123?v=4',
+  },
+  
 ];
 const About = () => {
 
