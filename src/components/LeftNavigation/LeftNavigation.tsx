@@ -9,11 +9,13 @@ type LeftContentsChildren = {
   type: string,
   href: string,
   date: string,
+  index: number,
 }
 type LeftContent = {
   title: string,
   type: string,
-  children: LeftContentsChildren[]
+  children: LeftContentsChildren[],
+  index: number,
 }
 type LeftNavigationProp = {
   leftContents: LeftContent[],
@@ -255,24 +257,24 @@ const LeftNavigation = (prop: LeftNavigationProp) => {
         {navFuncitonIndex === 1 && <>本页内容</>}
       </div>
       <div className='nav-container' style={navFuncitonIndex === 0 ? {display:'block'} :{display:'none'}} ref = {navContainerRef}>
-        {prop.leftContents.map((item, index) => {
+        {prop.leftContents.map((item) => {
           return(
             <ul 
-              key = {index} 
-              ref = {el => {navUlElements.current[index] = el}}
+              key = {item.index} 
+              ref = {el => {navUlElements.current[item.index] = el}}
             >
               <li 
                 className='ulTitle'
-                  onClick={() => handleNavTitleClick(index)}>
+                  onClick={() => handleNavTitleClick(item.index)}>
                 <h3>{item.title}</h3>
                 <span className = 'expand-icon'><ExpandMoreIcon/></span>
               </li>
-              {item.children.map((childItem, childIndex) => {
+              {item.children.map((childItem) => {
                 return(
                   <li 
-                    className = {(index === navActiveItem[0] && childIndex === navActiveItem[1]) ? 'normalLi active' : 'normalLi'} 
-                    key={parseInt(index.toString() + childIndex)} 
-                    onClick={() => handleClick(index, childIndex, childItem.href)}
+                    className = {(item.index === navActiveItem[0] && childItem.index === navActiveItem[1]) ? 'normalLi active' : 'normalLi'} 
+                    key={parseInt(item.index.toString() + childItem.index)} 
+                    onClick={() => handleClick(item.index, childItem.index, childItem.href)}
                   >
                     {childItem.title}
                   </li>

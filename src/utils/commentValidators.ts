@@ -23,8 +23,6 @@ const BARE_DOMAIN_REGEX = /[a-z0-9-]+(\.[a-z0-9-]+)*\.(com|cn|net|org|xyz|top|in
 
 /**
  * 校验昵称
- * @returns 合规的昵称
- * @throws Error 不合规时抛出可直接展示的错误
  */
 function validateCommentName(name: string): string {
   if (typeof name !== 'string') {
@@ -49,8 +47,6 @@ function validateCommentName(name: string): string {
 
 /**
  * 校验评论内容（长度 + 合规性）
- * @returns 合规的评论内容
- * @throws Error 不合规时抛出可直接展示的错误
  */
 function validateCommentContent(content: string): string {
   if (typeof content !== 'string') {

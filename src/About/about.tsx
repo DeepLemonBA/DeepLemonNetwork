@@ -23,7 +23,29 @@ const websiteProjectListData: ToDoListItemType[] = [
   {content:'评论系统', status: 'finish'},
 ]
 
-
+const friendsLinkList = [
+  {
+    name: 'tcdw',
+    link: 'https://www.tcdw.net',
+    avatar: 'https://avatars.githubusercontent.com/u/8687182?v=4',
+  },
+  {
+    name: '耀',
+    link: 'https://www.250king.top',
+    avatar: 'https://avatars.githubusercontent.com/u/61256966?v=4',
+  },
+  
+  {
+    name: 'Nekro’s SEKAI',
+    link: 'https://www.nekro.top/',
+    avatar: 'https://avatars.githubusercontent.com/u/90670998?v=4',
+  },
+  {
+    name: '小涵Naiwenel',
+    link: 'https://www.naiwenel.com/',
+    avatar: 'https://github.com/yuhan2680/yuhan2680/blob/main/%E5%A4%B4%E5%83%8F.jpg',
+  }
+];
 const About = () => {
 
   const [isImageShowerClose, setIsImageShowerClose] = useState<Boolean>(true);
@@ -101,11 +123,15 @@ const About = () => {
       <div className='panel friends-link'>
         <h3>友情链接</h3>
         <ul className='friends-link-details'>
-          {/* <li className='friend-link'>
-            <a href='/'><img src = {Minato1}/></a>
-            <div className='friend-link-content'>Minato</div>
-          </li> */}
-          <div>暂时什么都没有哦，想添加友情连接的欢迎通过以上联系方式联系站主。</div>
+          {!friendsLinkList ? <div>暂时木有连接，可以找我添加w</div> : friendsLinkList.map((friend)=>{
+            return(
+              <li className='friend-link'>
+                <a href={friend.link}><img src = {friend.avatar}/></a>
+                <div className='friend-link-content'>{friend.name}</div>
+              </li> 
+            )
+          })}
+
         </ul>
       </div>
       <div className='panel website-intro'>

@@ -14,13 +14,11 @@ type LazyImagePropType = {
 
 /**
  * 懒加载图片：滚动到接近视口时才真正加载，加载完成前显示与页面风格一致的占位背景。
- * 只渲染一个 <img>，不额外包一层容器，因此不会影响现有布局。
  */
 const LazyImage = (prop: LazyImagePropType) => {
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
   const imageRef = useRef<HTMLImageElement>(null);
 
-  //图片可能命中浏览器缓存，此时 onLoad 早于 React 绑定事件，这里补一次判断
   useEffect(() => {
     setIsLoaded(false);
     const imageElement = imageRef.current;

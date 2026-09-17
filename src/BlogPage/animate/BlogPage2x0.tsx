@@ -30,10 +30,10 @@ const BlogPageContent2x0 = () => {
       <p>自己使用Stable Diffusion绘制了香风智乃的表情包，效果如下，感觉还不错，使用的各类模型和软件具体如下：</p>
 
       <ul className = "blog-page-content-list">
-        <li>平台: ComfyUI<a target="_blank" className = 'blog-link' href='https://www.comfy.org/zh-cn/'><DownloadIcon className = 'download-icon' />点此下载</a></li>
-        <li>用到的checkpoint：WAI-illustrious-SDXL<a target="_blank" className = 'blog-link' href='https://civitai.com/models/827184/wai-illustrious-sdxl'><DownloadIcon className = 'download-icon' />点此下载</a></li>
-        <li>用到的lora：Chino Kafuu 香風智乃 PONYXL - (2 OUTFITS) Is the Order a Rabbit? /ご注文はうさぎですか?<a target="_blank" className = 'blog-link' href='https://civitai.com/models/1120499/chino-kafuu-ponyxl-2-outfits-is-the-order-a-rabbit'><DownloadIcon className = 'download-icon' />点此下载</a></li>
-        <li>用到的lora：chibi comic style Q版小漫画<a target="_blank" className = 'blog-link' href='https://civitai.com/models/123374/chibi-comic-style-q'><DownloadIcon className = 'download-icon' />点此下载</a></li>
+        <li>平台: ComfyUI：<a target="_blank" className = 'blog-link' href='https://www.comfy.org/zh-cn/'><DownloadIcon className = 'download-icon' />点此下载</a></li>
+        <li>用到的checkpoint：WAI-illustrious-SDXL：<a target="_blank" className = 'blog-link' href='https://civitai.com/models/827184/wai-illustrious-sdxl'><DownloadIcon className = 'download-icon' />点此下载</a></li>
+        <li>用到的lora：Chino Kafuu 香風智乃 PONYXL - (2 OUTFITS) Is the Order a Rabbit? /ご注文はうさぎですか?：<a target="_blank" className = 'blog-link' href='https://civitai.com/models/1120499/chino-kafuu-ponyxl-2-outfits-is-the-order-a-rabbit'><DownloadIcon className = 'download-icon' />点此下载</a></li>
+        <li>用到的lora：chibi comic style Q版小漫画：<a target="_blank" className = 'blog-link' href='https://civitai.com/models/123374/chibi-comic-style-q'><DownloadIcon className = 'download-icon' />点此下载</a></li>
       </ul>
 
       <p>图片预览如下：</p>

@@ -3,12 +3,14 @@ const leftContents = [
   {
     title: '首页',
     type: 'main',
+    index: 0,
     children:[
       {
         title: '首页',
         type: 'sub-title',
         href: '/TinyProjectsPage',
-        date: ''
+        date: '',
+        index: 0,
       },
     ]
   },

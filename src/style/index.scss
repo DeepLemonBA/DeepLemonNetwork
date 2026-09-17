@@ -29,8 +29,7 @@
   --swiper-pagination-color: var(--primary-color);
   --swiper-navigation-color: var(--primary-color-hover);
   .blog-link, .blog-link:link, .blog-link:visited, .blog-button{
-    display: flex;
-    align-items: center;
+    display: inline-flex;
     width: fit-content;
     height: fit-content;
     font-size: 1rem;
@@ -44,18 +43,18 @@
     transition: all 0.3s ease;
     border: none;
     cursor: pointer;
-    display: flex;
     align-items: center;
     gap: 5px;
     max-width: 100%;
     &.in-page{
       text-indent: 0;
-      margin: 5px auto;
+      // margin: 5px auto;
     }
     span{
       white-space: nowrap;
       text-overflow: ellipsis;
       overflow: hidden;
+      text-indent: 0;
     }
     img{
       width: 1.5rem;

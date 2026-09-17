@@ -146,23 +146,23 @@
           display: flex;
           flex-direction: column;
           gap: 5px;
+          border-radius: 10px;
+          width: 100px;
+          transition: all 0.3s ease;
           .friend-link-content{
             text-align: center;
             max-width: 100%;
             overflow: hidden;
-            text-wrap: nowrap;
-            text-overflow: ellipsis;
+            // text-wrap: nowrap;
+            // text-overflow: ellipsis;
           }
-          border-radius: 10px;
-          width: 75px;
-          transition: all 0.3s ease;
           cursor: pointer;
           &:hover{
             transform: scale(1.05);
           }
           img{
             display: block;
-            width: 75px;
+            width: 100px;
             aspect-ratio: 1;
             object-fit: contain;
             border-radius: 10px;

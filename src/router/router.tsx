@@ -50,6 +50,14 @@ const router = createBrowserRouter([
             path:'/BlogPage/BlogPage4x0',
             element: lazyRoute(() => import('@/BlogPage/life/BlogPage4x0'))
           },
+          {
+            path:'/BlogPage/BlogPage4x1',
+            element: lazyRoute(() => import('@/BlogPage/life/BlogPage4x1'))
+          },
+          {
+            path:'/BlogPage/BlogPage5x0',
+            element: lazyRoute(() => import('@/BlogPage/Others/BlogPage5x0'))
+          },
         ]
       },
       {

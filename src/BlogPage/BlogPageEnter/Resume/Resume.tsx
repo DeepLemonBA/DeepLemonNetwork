@@ -19,14 +19,11 @@ import ResumeAvatar from '@/assets/BlogPage/Resume/avatar.jpg'
 import { PhoneIphone } from '@mui/icons-material'
 const avatarSrc: string | undefined = ResumeAvatar;
 
-//姓名：如需展示真实姓名，直接改这里
 const resumeName = '深柠'
 const resumeNameEn = 'DeepLemon'
 
-//一句话定位
 const headline = '前端为主方向，兼具 AI 应用开发能力，能独立完成页面、接口到 Nginx + PM2 部署上线的完整链路。'
 
-//求职意向：数组第一项为主投岗位
 const targetRoles = ['前端开发', '软件测试']
 
 type ResumeSkill = {
