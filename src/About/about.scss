@@ -137,6 +137,10 @@
       grid-column-end: 3;
       display: flex;
       flex-direction: column;
+      h3{
+        align-self: center;
+        margin-bottom: 10px;
+      }
       .friends-link-details{
         width: 100%; 
         list-style: none;

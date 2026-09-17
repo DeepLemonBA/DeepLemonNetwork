@@ -122,7 +122,7 @@ const About = () => {
         </ul>
       </div>
       <div className='panel friends-link'>
-        <h3>友情链接</h3>
+        <h3>「友情链接」</h3>
         <ul className='friends-link-details'>
           {!friendsLinkList ? <div>暂时木有连接，可以找我添加w</div> : friendsLinkList.map((friend)=>{
             return(
