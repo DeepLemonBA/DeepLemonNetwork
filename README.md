@@ -36,35 +36,15 @@ React + TypeScript + Vite 的个人站点前端，纯静态构建产物，多端
 - **高德地图**：引入 `@amap/amap-jsapi-loader`，凭据走 `.env`。
 - **加载优化**：通过ai实现，图片懒加载 + 压缩为 WebP（`npm run images:webp`），。
 
-## 图片资源说明（重要）
+## 图片资源说明
 
-站内图片有两份：
+图片的压缩和分类主要由DeepSeek Harness完成，旨在提升网页加载速度的同时能保证用户下载到原图，加载时显示压缩过后的webp格式的图片，下载时则是完整的原图，一般为png格式，为了控制仓库体积，仓库里面没有原图，此时的具体情况如下：
 
-| 文件 | 用途 | 是否入库 |
-|---|---|---|
-| `xxx.webp`（约 24MB） | 列表、正文、查看器默认展示图 | ✅ 入库 |
-| `xxx.png` 同名原图（96 张，约 194MB） | 「查看原图」与「下载」用 | ❌ **不入库** |
-
-原图体积占整个项目的 90%，放进 Git 会让仓库涨到 200MB+，因此用 `.gitignore` 排除，只在本地保留。`src/utils/imageSource.ts` 通过 `import.meta.glob` 收集原图，覆盖四个目录：
-
-```
-src/assets/MainPage/*.png
-src/assets/MainPage/facesets/*.png
-src/assets/MainPage/tripimgsets/*.png
-src/assets/BlogPage/**/*.png
-```
-
-### 克隆本仓库后会怎样
 
 - **浏览图片：完全正常。** 展示图（webp）都在库里，列表、正文、图片查看器均能正常加载，不会 404。
 - **「查看原图」：降级为 webp。** 原图映射表为空时，`getOriginalUrl()` 会回退到传入的 webp URL（见 `imageSource.ts` 里的 `?? displayUrl`），**不报错、不白屏**，只是没有原始分辨率。
 - **「下载」：不报错，但拿到的是 webp 而不是原始 PNG**（约 108KB/张）。扩展名会正确保持 `.webp`，不会出现"下载下来打不开"的损坏文件。
 
-### 想恢复原图功能
-
-把原图按同名放回上面对应目录（`a.webp` 配 `a.png`），重新 `npm run build` 即可，`import.meta.glob` 会自动重新收录，无需改代码。
-
-> 例外：`src/assets/icon/`、`icon_dark/`、`NotFound/`、`SorryPage/`、`MainPage/socialAPPLogo/` 下共 18 张小图是**直接 `import`** 的（图标、404 图、插画），删掉会导致构建失败，因此保留在仓库中。
 
 ## 快速开始
 
@@ -85,9 +65,7 @@ VITE_AMAP_KEY=你的Web端Key
 VITE_AMAP_SECURITY_CODE=你的安全密钥
 ```
 
-在 [高德控制台](https://console.amap.com/dev/key/app) 创建「Web端(JS API)」类型的 Key 即可同时拿到这两项。缺失时地图组件会在控制台报错并且不渲染，其余页面不受影响。
-
-> 注意：`VITE_` 前缀的变量会在构建时**内联进 JS 产物**，任何访客都能在 `dist` 里读到。`.env` 的作用是"不把凭据提交到 Git"，不是"运行时保密"。真正的访问控制要在高德控制台配置**域名白名单**，并定期轮换 Key。
+在 [高德控制台](https://console.amap.com/dev/key/app) 创建「Web端(JS API)」类型的 Key 即可同时拿到这两项，这是免费的，缺失时地图组件会在控制台报错并且不渲染，其余页面不受影响。
 
 ## 目录结构
 
