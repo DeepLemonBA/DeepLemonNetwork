@@ -28,3 +28,10 @@ dist-ssr
 .env.local
 .env.*.local
 *.docx
+
+# 原图/源图：体积大（约 194MB），不入库。
+# 展示用图是 cwebp 压缩后的同名 .webp，已入库；详见 src/utils/imageSource.ts
+src/assets/MainPage/*.png
+src/assets/MainPage/facesets/*.png
+src/assets/MainPage/tripimgsets/*.png
+src/assets/BlogPage/**/*.png
