@@ -34,7 +34,7 @@ React + TypeScript + Vite 的个人站点前端，纯静态构建产物，多端
   - 已知 bug：图片未加载完成时布局会挤成一团（缺占位尺寸）。
   - 已知 bug：遮罩层级不够，评论区的按钮会透过黑色背景显示。`z-index` 只在同一层叠上下文内比较，跨层无效——修复方向是把预览组件挂到 `Layout` 或 `body` 上（Portal）。
 - **高德地图**：引入 `@amap/amap-jsapi-loader`，凭据走 `.env`。
-- **加载优化**：通过ai实现，图片懒加载 + 压缩为 WebP（`npm run images:webp`），。
+- **加载优化**：通过Deepseek Harness实现，图片懒加载 + 压缩为 WebP（`npm run images:webp`）。
 
 ## 图片资源说明
 
