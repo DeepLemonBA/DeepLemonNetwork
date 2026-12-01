@@ -24,7 +24,7 @@ const resumeNameEn = 'DeepLemon'
 
 const headline = '前端为主方向，兼具 AI 应用开发能力，能独立完成页面、接口到 Nginx + PM2 部署上线的完整链路。'
 
-const targetRoles = ['前端开发', '软件测试']
+const targetRoles = ['前端开发', 'AI相关']
 
 type ResumeSkill = {
   label: string,
@@ -136,7 +136,7 @@ const Resume = () => {
           <div className='resume-roles' ref={rolesRef}>
             <div className='resume-roles-label'><WorkOutlineOutlinedIcon />求职意向：</div>
             {targetRoles.map((role, index) => (
-              <div className={index === 0 ? 'resume-role primary' : 'resume-role'} key={role}>{role}</div>
+              <div className={index === 0 ? 'resume-role' : 'resume-role'} key={role}>{role}</div> //这里本身是有优先级区分的，优先级最高的会有一个primary类，现在不作区分了
             ))}
           </div>
           <div className='resume-contact-list'>

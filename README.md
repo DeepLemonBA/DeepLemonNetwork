@@ -1,75 +1,72 @@
-# React + TypeScript + Vite
+# 深柠网络 · 个人博客前端
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + TypeScript + Vite 的个人站点前端，纯静态构建产物，多端共用一套代码，通过 CSS `@media screen` 做响应式适配，项目大部分通过古法编程方式实现，上传项目的意义更多在于纪念学习过程。
 
-Currently, two official plugins are available:
+> **⚠️ 本仓库只包含前端。评论区与 B 站视频转发依赖独立后端（Node + Express + MySQL），没有后端时这两块功能不可用，并且由于后端基本都是ai生成，所以作者不打算上传后端**：评论列表/发表/点赞会全部请求失败，页面会有空列表或报错提示；视频卡片同理（见下方「后端依赖」）。
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+> 本网站是作者学习古法前端编程时的第一个、也是唯一一个大型工程，本指望通过该项目找到工作/实习混口饭吃，无奈agent发展太过火爆，前端初级的CURD岗位已经消失并且变得几乎无意义，加上作者热情不高，所以作者并未通过该项目找到工作。但是通过该项目作者还是训练了一些古法编程的思维，也算是学习了一点非遗手艺（笑）。下面提到的功能，如果未提及，均采用古法编程的方式实现。顺带一提，该项目曾经上线过一段时间，但是自己也没有写博客的习惯，也没有什么人真的看我的博客，更没有面试官浏览过我的网站，于是就下线了。
 
-## React Compiler
+## 功能与实现
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+### 首页
 
-Note: This will impact Vite dev & build performances.
+- **打字机效果**：`setTimeout` / `setInterval` 逐字渲染文案，光标用双层 `span` 实现闪烁与定位。
+- **Sticky 滚动动画**：图片尺寸与滚动位置绑定。移动端不按绝对像素，而是用「滚动条已移动像素 / 整个视窗像素」的比值驱动，保证不同屏高下节奏一致。
+- **无限轮播图**：两组完全相同的图片，外层 `position: relative`、内层 `absolute`，第一组滚动到尾后瞬间跳回第二组的同一起点，形成视觉上的无缝循环。
 
-## Expanding the ESLint configuration
+### 博客
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **左侧目录 + 右侧正文**，正文模板化，所有文章共用同一套 SCSS。
+- **桌面端可拖拽分栏**：`onMouseDown` / `onMouseMove` 调整目录与正文的宽度比例。
+- **目录自然下拉动画**：字号用相对单位，每项高度由内容与 padding 动态决定，而 CSS 动画要求起止高度为定值——因此在加载时预先测量并缓存每个条目的实际高度，再用测量值驱动过渡。
+- **文章 ↔ 目录级联**：目录既列出全部文章，也列出当前文章的内部标题导航。滚动正文时反查位置并高亮对应目录项；点击目录项则把正文（滚动条）平滑滚到目标位置。
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### B 站视频 + 歌词同步
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- 该功能由于跨域问题，需要后端中转转发，而我没有上传后端，如果需要浏览该效果，可以自行（使用agent）部署后端。
+- 歌词从网易云抓取「歌词行 ↔ 时间戳」映射，转成字符串/JSON 内嵌存储。
+- 监听 `<video>` 的 `onTimeUpdate`，实时更新当前行并平移内层容器（双层容器实现滚动）。
+- B 站官方 iframe 播放器无法读取播放进度，因此改用开源 B 站 API 直接取流；跨域问题由后端 Node 中转解决（前端只请求 `/api`）。
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 其他
+
+- **图片预览**：全屏遮罩 + 缩放。
+  - 已知 bug：图片未加载完成时布局会挤成一团（缺占位尺寸）。
+  - 已知 bug：遮罩层级不够，评论区的按钮会透过黑色背景显示。`z-index` 只在同一层叠上下文内比较，跨层无效——修复方向是把预览组件挂到 `Layout` 或 `body` 上（Portal）。
+- **高德地图**：引入 `@amap/amap-jsapi-loader`，凭据走 `.env`。
+- **加载优化**：通过ai实现，图片懒加载 + 压缩为 WebP（`npm run images:webp`）。
+
+## 快速开始
+
+```bash
+npm install
+cp .env.example .env   # 填入高德凭据，见下
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+构建：`npm run build`，产物在 `dist/`。
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 环境变量
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+高德 JS API 的 **key** 与 **安全密钥（securityJsCode）** 已从代码中移出，放在 `.env`（该文件已被 `.gitignore` 忽略，不会进仓库）：
+
+```ini
+VITE_AMAP_KEY=你的Web端Key
+VITE_AMAP_SECURITY_CODE=你的安全密钥
+```
+
+在 [高德控制台](https://console.amap.com/dev/key/app) 创建「Web端(JS API)」类型的 Key 即可同时拿到这两项。缺失时地图组件会在控制台报错并且不渲染，其余页面不受影响。
+
+> 注意：`VITE_` 前缀的变量会在构建时**内联进 JS 产物**，任何访客都能在 `dist` 里读到。`.env` 的作用是"不把凭据提交到 Git"，不是"运行时保密"。真正的访问控制要在高德控制台配置**域名白名单**，并定期轮换 Key。
+
+## 目录结构
+
+```
+src/
+├── api/            # axios 实例与接口封装
+├── components/     # Amap / CommentArea / ImageShower / LazyImage / LeftNavigation ...
+├── MainPage/       # 首页（打字机、滚动动画、轮播）
+├── BlogPage/       # 博客（正文、目录、视频歌词）
+├── Layout/         # 全局布局
+└── router/         # 路由
 ```

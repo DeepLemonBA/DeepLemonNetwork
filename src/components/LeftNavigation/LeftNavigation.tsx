@@ -225,7 +225,7 @@ const LeftNavigation = (prop: LeftNavigationProp) => {
       debounceUpdateActiveItemOfNavigationOfContent();
     }
     if(prop.contentToLeftNavigationData){
-      console.log("获得到内容页的标号", prop.contentToLeftNavigationData.index,prop.contentToLeftNavigationData.childIndex);
+      // console.log("获得到内容页的标号", prop.contentToLeftNavigationData.index,prop.contentToLeftNavigationData.childIndex);
       if(prop.contentToLeftNavigationData?.navigationOfContent){
         prop.LayoutRef.current!.addEventListener('scroll', handleLayoutMainbodyScroll);
         window.addEventListener('resize', handleLayoutMainbodyScroll);

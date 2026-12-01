@@ -34,7 +34,6 @@ const friendsLinkList = [
     link: 'https://www.250king.top',
     avatar: 'https://avatars.githubusercontent.com/u/61256966?v=4',
   },
-  
   {
     name: 'Nekro’s SEKAI',
     link: 'https://www.nekro.top/',
@@ -44,6 +43,11 @@ const friendsLinkList = [
     name: '小涵Naiwenel',
     link: 'https://www.naiwenel.com/',
     avatar: 'https://avatars.githubusercontent.com/u/89262123?v=4',
+  },
+  {
+    name: '雾小蒜',
+    link: 'https://ciallovo.top/',
+    avatar: 'https://avatars.githubusercontent.com/u/160602875?v=4',
   },
   
 ];
